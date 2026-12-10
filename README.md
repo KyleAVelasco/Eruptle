@@ -2,7 +2,7 @@
 
 **Spell your way out. The lava is coming.**
 
-Eruptle is a pixel-art word game set inside a volcano. Each round gives you a category. Every letter of your answer stacks a block under your character, and the lava rises after every round. Stack enough letters to climb out the top before you get cooked.
+Eruptle is a word game set inside a volcano. Each round gives you a category. Every letter of your answer stacks a block under your character, and the lava rises after every round. Stack enough letters to climb out the top before you get cooked.
 
 Play it at **https://eruptle.com**.
 
