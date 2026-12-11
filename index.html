@@ -6,12 +6,12 @@
 <title>Eruptle</title>
 <meta name="description" content="Eruptle: a daily pixel-art word game inside a volcano. Every letter you type stacks a block. Outrun the lava.">
 <meta property="og:title" content="Eruptle">
-<meta property="og:description" content="Spell your way out. The lava is coming.">
+<meta property="og:description" content="Type your way out. The lava is coming.">
 <meta property="og:image" content="https://eruptle.com/preview.png">
 <meta property="og:url" content="https://eruptle.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<meta name="claude:search" content="Formerly Word Eruption. Has an Endless mode, online matchmaking and live rooms with join codes, daily letter targets, a guided tutorial, share cards, chiptune music and nickname leaderboards. Eruptle is a pixel-art browser word game set inside a volcano. You jump into the crater, then each round gives a category; every letter of your answer stacks a block under your character while lava rises. Stack enough letters to escape out the top early for bonus points, and see where your score ranks. Modes: daily Normal and Hard, Unlimited, and Battle against bots where shared answers get split.">
+<meta name="claude:search" content="Formerly Word Eruption. Eruptle is a pixel-art browser word game set inside a volcano. You jump into the crater, then each round gives a category; every letter of your answer stacks a block under your character while lava rises. Stack enough letters to escape out the top early for bonus points. Modes: daily Normal and Hard with a letter target, Endless with a difficulty slider, and multiplayer against bots (Easy, Medium, Hard, All-Star) where shared answers get split in half; online play and ranks are marked coming soon. Spelling counts: misspelled answers are rejected with a clear message. After each game it shows the longest possible answer for each prompt. Has 77 categories, low power and colorblind modes, an FAQ and privacy policy, unlockable and secret characters, a tutorial, share cards and chiptune music.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,19 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .coach[hidden]{display:none}
 @keyframes pop{from{transform:translate(-50%,-8px);opacity:0}}
 #ans.ro{opacity:.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .mp{font-size:12px;padding:10px 8px;min-height:64px}
+.two .mp small{font-size:18px}
+.rail{position:fixed;left:max(12px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:6}
+.rail .ghost{width:96px;min-height:62px;font-size:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:6px 4px;line-height:1.2}
+.rail .ic{font-size:24px}
+#menu[hidden] .rail{display:none}
+@media (max-width:640px){.rail{top:auto;bottom:auto;top:max(118px,22vh);transform:none;gap:8px}.rail .ghost{width:64px;min-height:54px;font-size:6px}.rail .ic{font-size:20px}}
+.heat{display:grid;gap:10px;margin:14px 4px 18px}
+.heat b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:20px;color:var(--gold)}
+.heat input{width:100%;accent-color:var(--lava);height:28px}
+.hticks{display:flex;justify-content:space-between;font-family:"Press Start 2P",monospace;font-size:8px;color:var(--mute)}
+.heat small{font-size:20px;color:var(--mute)}
 .banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;z-index:3;pointer-events:none;animation:pop .3s steps(3);display:grid;gap:10px;width:max-content;max-width:94%}
 .banner[hidden]{display:none}
 .banner small{font-family:"Press Start 2P",monospace;font-size:12px;color:var(--mute);text-shadow:0 3px 0 #000}
@@ -136,6 +149,7 @@ form{display:flex;gap:14px;max-width:640px;margin:0 auto;padding:4px}
 .opp[hidden]{display:none}
 .opp button{width:44px;height:44px;border:0;background:#3b1834;font-family:"Press Start 2P",monospace;font-size:12px;--c:var(--edge)}
 .opp button[aria-pressed=true]{background:var(--gold);color:#2a0802}
+#botRow{margin:10px 0 18px}#botRow button{width:auto;padding:0 10px;font-size:9px}
 .jump{font-size:16px;width:100%;min-height:56px}
 details{color:var(--mute);font-size:20px}
 summary{cursor:pointer;color:var(--ink);min-height:32px}
@@ -159,9 +173,15 @@ details ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 .log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 2px;border-bottom:2px solid #4a2140;font-size:20px}
 .log span{color:var(--mute)}
 .log b{text-align:right;white-space:nowrap}
+.log small{grid-column:1/-1;font-size:17px;color:var(--mute);line-height:1.15}
+.log small b.lg{color:var(--gold);text-align:left;white-space:normal;font-weight:400}
+.soon{font-family:"Press Start 2P",monospace;font-size:14px;color:var(--gold);margin:16px 0 8px;line-height:1.6}
+#infoOv details{text-align:left;margin:0 0 10px}
+#infoOv details p{margin:6px 0 0}
+#infoOv .card{max-height:88vh;overflow:auto}
+dl{margin:6px 0 0}dt{margin-top:8px;color:var(--ink)}dd{margin:2px 0 0}
 .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:4px}
 .note{font-size:19px;color:var(--mute);margin:16px 0 0}
-.price{font-family:"Press Start 2P",monospace;font-size:28px;color:var(--gold);margin:8px 0 12px}
 .play{display:flex;gap:10px;align-items:stretch}
 .play .jump{flex:1}
 .jump,.mp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -201,7 +221,7 @@ canvas{image-rendering:pixelated}
 .pvw p{margin:6px 0 0;color:var(--mute);font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px}
 .pick{border:0;background:#3b1834;padding:6px 4px;display:grid;justify-items:center;gap:4px;--c:var(--edge)}
-.pick canvas{width:48px;height:78px}
+.pick canvas{width:64px;height:104px}
 .pick span{font-family:"Press Start 2P",monospace;font-size:7px;line-height:1.3;color:var(--mute)}
 .pick[aria-pressed=true]{background:#6a2418;--c:var(--gold)}
 .pick[aria-pressed=true] span{color:var(--gold)}
@@ -231,31 +251,37 @@ canvas{image-rendering:pixelated}
 <div class="ov" id="menu">
   <div>
     <h1 class="logo">ERUPTLE</h1>
-    <p class="tag">Spell your way out. The lava is coming.</p>
+    <p class="tag">Type your way out.</p>
   </div>
   <div class="panel pf">
     <div class="play">
       <button class="btn jump" id="jump" type="button"><span id="jT">PLAY DAILY</span><small id="dSub"></small></button>
       <button class="ghost pf hardT" id="hardT" type="button" aria-pressed="false" title="Daily Hard: faster lava, longer climb">HARD</button>
     </div>
-    <button class="btn alt mp" id="bMulti" type="button"><span>MULTIPLAYER</span><small>Live rooms with friends, or bots</small></button>
-    <div class="tools">
-      <button class="ghost pf" id="bChars" type="button"><i class="ic">☺</i>CHARACTERS</button>
-      <button class="ghost pf" id="bAch" type="button"><i class="ic">★</i>ACHIEVEMENTS</button>
-      <button class="ghost pf" id="bRanks" type="button"><i class="ic">▲</i>RANKS</button>
-      <button class="ghost pf" id="bSet" type="button"><i class="ic">⚙</i>SETTINGS</button>
-      <button class="ghost pf" id="bUnl" type="button"><i class="ic">↻</i>UNLIMITED</button>
-      <button class="ghost pf" id="bEnd" type="button"><i class="ic">∞</i>ENDLESS</button>
+    <div class="two">
+      <button class="btn alt mp" id="bMulti" type="button"><span>MULTIPLAYER</span><small>Play the bots. Online soon</small></button>
+      <button class="btn alt mp" id="bEnd" type="button"><span>ENDLESS</span><small>One run. Pick your heat.</small></button>
     </div>
     <p class="meta" id="meta"></p>
   </div>
+  <nav class="rail" aria-label="More">
+    <button class="ghost pf" id="bChars" type="button"><i class="ic">☺</i>CHARACTERS</button>
+    <button class="ghost pf" id="bAch" type="button"><i class="ic">★</i>AWARDS</button>
+    <button class="ghost pf" id="bRanks" type="button"><i class="ic">▲</i>RANKS</button>
+    <button class="ghost pf" id="bSet" type="button"><i class="ic">⚙</i>SETTINGS</button>
+    <button class="ghost pf" id="bInfo" type="button"><i class="ic">?</i>FAQ</button>
+  </nav>
 </div>
 
 <div class="ov" id="mpOv" hidden>
   <div class="card pf">
     <h2 class="h2">MULTIPLAYER</h2>
-    <div class="tabs" role="tablist"><button type="button" role="tab" id="tLive" aria-selected="true">LIVE ROOM</button><button type="button" role="tab" id="tBots" aria-selected="false">VS BOTS</button></div>
-    <div id="pLive">
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tBots" aria-selected="true">VS BOTS</button><button type="button" role="tab" id="tLive" aria-selected="false">ONLINE</button></div>
+    <div id="pSoon" hidden>
+      <p class="soon">COMING SOON</p>
+      <p class="sub">Online matches against real people, and private rooms with friends, are on the way. Play the bots for now!</p>
+    </div>
+    <div id="pLive" hidden>
       <div id="lJoin">
         <p class="sub">Play friends in real time on the same prompts. Same answer as someone else? You split the blocks.</p>
         <label class="fl">YOUR NAME<input class="inp nickIn" maxlength="16" autocomplete="off" placeholder="Nickname"></label>
@@ -280,9 +306,21 @@ canvas{image-rendering:pixelated}
       <div class="opp" id="oppRow" role="group" aria-label="Number of opponents">Opponents
         <button class="pf" type="button" data-o="1" aria-pressed="false">1</button><button class="pf" type="button" data-o="2" aria-pressed="false">2</button><button class="pf" type="button" data-o="3" aria-pressed="true">3</button><button class="pf" type="button" data-o="4" aria-pressed="false">4</button><button class="pf" type="button" data-o="5" aria-pressed="false">5</button>
       </div>
+      <div class="opp" id="botRow" role="group" aria-label="Bot skill">Bots
+        <button class="pf" type="button" data-l="0" aria-pressed="false">EASY</button><button class="pf" type="button" data-l="1" aria-pressed="true">MEDIUM</button><button class="pf" type="button" data-l="2" aria-pressed="false">HARD</button><button class="pf" type="button" data-l="3" aria-pressed="false">ALL-STAR</button>
+      </div>
       <div class="row"><button class="btn" id="mpGo" type="button">JUMP IN</button></div>
     </div>
     <div class="row"><button class="btn alt" id="mpBack" type="button">BACK</button></div>
+  </div>
+</div>
+
+<div class="ov" id="endOv" hidden>
+  <div class="card pf">
+    <h2 class="h2">ENDLESS</h2>
+    <p class="sub">The lava never stops and keeps speeding up. Every answer is a new prompt. Hotter starts faster and scores more.</p>
+    <div class="heat"><b id="edName">WARM</b><input type="range" id="edR" min="1" max="5" step="1" value="2" aria-label="Difficulty"><div class="hticks"><span>CHILL</span><span>MOLTEN</span></div><small id="edInfo"></small></div>
+    <div class="row"><button class="btn alt" id="edBack" type="button">BACK</button><button class="btn" id="edGo" type="button">JUMP IN</button></div>
   </div>
 </div>
 
@@ -312,10 +350,20 @@ canvas{image-rendering:pixelated}
       <div class="setr"><span>Sound effects</span><button class="ghost pf" id="bSfx" type="button" aria-pressed="true">ON</button></div>
       <div class="setr"><span>Music</span><button class="ghost pf" id="bMus" type="button" aria-pressed="true">ON</button></div>
       <div class="setr"><span>Daily difficulty</span><button class="ghost pf" id="bDiff" type="button" aria-pressed="false">NORMAL</button></div>
+      <div class="setr"><span>Low power mode<br><small style="color:var(--mute);font-size:16px">Smoother on older phones, saves battery</small></span><button class="ghost pf" id="bLowp" type="button" aria-pressed="false">OFF</button></div>
+      <div class="setr"><span>Colorblind mode<br><small style="color:var(--mute);font-size:16px">Safer block and result colors</small></span><button class="ghost pf" id="bCb" type="button" aria-pressed="false">OFF</button></div>
     </div>
-    <label class="fl">NICKNAME (shown on ranks and in live rooms)<input class="inp nickIn" maxlength="16" autocomplete="off" placeholder="Nickname"></label>
+    <label class="fl">NICKNAME<input class="inp nickIn" maxlength="16" autocomplete="off" placeholder="Nickname"></label>
     <div class="setr"><span>Tutorial</span><button class="ghost pf" id="bTut" type="button">PLAY</button></div>
-    <details>
+    <div class="setr"><span>FAQ and privacy</span><button class="ghost pf" id="bInfo2" type="button">OPEN</button></div>
+    <div class="row"><button class="btn" id="setDone" type="button">DONE</button></div>
+  </div>
+</div>
+
+<div class="ov" id="infoOv" hidden>
+  <div class="card pf wide">
+    <h2 class="h2">INFO</h2>
+    <details open>
       <summary>How to play</summary>
       <ul>
         <li>Each round asks for something in a category. Type any answer that fits; spaces don't count.</li>
@@ -323,11 +371,43 @@ canvas{image-rendering:pixelated}
         <li>In the daily games, stack enough letters to reach the top and you escape early. Every round you have left is bonus points.</li>
         <li>Score: 10 points a block, plus 100 for escaping, 50 for each round left over, and 50 for every answer of 10+ letters.</li>
         <li>Your points add up to XP, which ranks you from Pebble to Inferno. Play to unlock characters and things to wear.</li>
-        <li>Wrong answers crumble, so try again until the timer runs out. In Multiplayer, matching answers get split.</li>
+        <li>Wrong answers crumble, so try again until the timer runs out. Spelling counts! In Multiplayer, matching answers get split.</li>
         <li>Tip: tap your character on the main screen.</li>
       </ul>
     </details>
-    <div class="row"><button class="btn" id="setDone" type="button">DONE</button></div>
+    <details>
+      <summary>FAQ</summary>
+      <dl>
+        <dt><b>Why wasn't my answer accepted?</b></dt><dd>The game tells you why under the answer box. The most common reasons: it's misspelled (spelling counts, and misspelled answers are never fixed for you), it breaks the rule in the question (like "no city"), or it isn't in the category.</dd>
+        <dt><b>Why did my answer get shorter?</b></dt><dd>When an answer has a shorter standard name, the shorter one counts. "Golden State Warriors" counts as "warriors", and extra words like "big red apple" count as "apple". The game says when this happens.</dd>
+        <dt><b>Is the daily the same for everyone?</b></dt><dd>Yes. Everyone gets the same 7 prompts and the same letter target each day. New prompts arrive at midnight your time.</dd>
+        <dt><b>What happens when two players type the same answer?</b></dt><dd>The word is split in half and each player gets a piece. With an odd number of letters, whoever typed it first gets the bigger half.</dd>
+        <dt><b>How do I unlock characters and outfits?</b></dt><dd>Open Characters and tap a locked one to see what it takes. Some are secret, and you'll have to figure those out.</dd>
+        <dt><b>Will I lose my progress?</b></dt><dd>Progress is saved in this browser. Clearing your browser data, or playing on another device or browser, starts fresh.</dd>
+        <dt><b>Where are ranks and online play?</b></dt><dd>Both are coming soon. You can play against bots in Multiplayer now.</dd>
+      </dl>
+    </details>
+    <details>
+      <summary>Privacy policy</summary>
+      <p>Last updated December 10, 2026.</p>
+      <p><b>What we collect:</b> nothing that identifies you. Eruptle has no accounts, no ads and no tracking or analytics.</p>
+      <p><b>What's stored on your device:</b> your settings, progress, unlocks, nickname and daily results are saved in your browser's local storage so the game remembers them. They stay on your device and you can erase them at any time by clearing this site's data in your browser.</p>
+      <p><b>Fonts:</b> the game loads its two fonts from Google Fonts, so your browser contacts Google's servers when the page opens. Google's privacy policy covers that request.</p>
+      <p><b>Hosting:</b> the site is hosted on GitHub Pages, which may keep standard server logs (such as IP addresses) for security. GitHub's privacy statement covers those logs.</p>
+      <p><b>Sharing:</b> share cards and results are only sent where you choose to share them.</p>
+      <p><b>Children:</b> Eruptle doesn't knowingly collect personal information from anyone, including children under 13.</p>
+      <p><b>Changes:</b> if online play or ranks are added, this policy will be updated first to explain what they store.</p>
+    </details>
+    <div class="row"><button class="btn" id="infoDone" type="button">DONE</button></div>
+  </div>
+</div>
+
+<div class="ov" id="soonOv" hidden>
+  <div class="card pf">
+    <h2 class="h2">RANKS</h2>
+    <p class="soon">COMING SOON</p>
+    <p class="sub">Daily leaderboards are on the way. Your best scores and XP are already being saved, so you'll be ready.</p>
+    <div class="row"><button class="btn" id="soonDone" type="button">OK</button></div>
   </div>
 </div>
 
@@ -380,24 +460,11 @@ canvas{image-rendering:pixelated}
   <div class="card pf wide">
     <h2 class="h2">RANKS</h2>
     <div class="tier pf"><i id="tBadge"></i><div><b id="tName"></b><span id="tXp"></span><div class="tbar"><i id="tBar"></i></div><small id="tStats"></small></div></div>
-    <div class="tabs" role="tablist"><button type="button" role="tab" data-b="normal" aria-selected="true">DAILY</button><button type="button" role="tab" data-b="hard" aria-selected="false">HARD</button><button type="button" role="tab" data-b="unlimited" aria-selected="false">UNLIMITED</button><button type="button" role="tab" data-b="endless" aria-selected="false">ENDLESS</button><button type="button" role="tab" data-b="xp" aria-selected="false">ALL-TIME</button></div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-b="normal" aria-selected="true">DAILY</button><button type="button" role="tab" data-b="hard" aria-selected="false">HARD</button><button type="button" role="tab" data-b="endless" aria-selected="false">ENDLESS</button><button type="button" role="tab" data-b="xp" aria-selected="false">ALL-TIME</button></div>
     <div class="joinr" id="nickRow" hidden><input class="inp nickIn" maxlength="16" autocomplete="off" placeholder="Pick a nickname for the board" aria-label="Nickname"><button class="btn alt" type="button">SAVE</button></div>
     <ol class="board" id="board"></ol>
     <p class="note" id="bNote"></p>
     <div class="row"><button class="btn alt" id="ranksClose" type="button">BACK</button></div>
-  </div>
-</div>
-
-<div class="ov" id="pay" hidden>
-  <div class="card pf">
-    <h2 class="h2">KEEP ERUPTING?</h2>
-    <p class="sub">You survived the free round. Unlimited gives you endless prompts with lava that keeps speeding up.</p>
-    <div class="price">$0.99</div>
-    <p class="note" style="margin:0 0 18px">Payments aren't set up yet, so this is a placeholder.</p>
-    <div class="row">
-      <button class="btn" id="unlock" type="button">KEEP PLAYING</button>
-      <button class="btn alt" id="payHome" type="button">MENU</button>
-    </div>
   </div>
 </div>
 
@@ -408,8 +475,8 @@ canvas{image-rendering:pixelated}
 const RAW=[
 ["Name a chemical element","oxygen,hydrogen,carbon,gold,iron,helium,nitrogen,silver,copper,sodium,calcium,neon,lead,uranium,zinc,aluminum|aluminium,chlorine,mercury,platinum,lithium,potassium,magnesium,titanium,tin,nickel,sulfur|sulphur,silicon,fluorine,iodine,argon,radon,plutonium,phosphorus,cobalt,tungsten,boron,beryllium,scandium,vanadium,chromium,manganese,gallium,germanium,arsenic,selenium,bromine,krypton,rubidium,strontium,yttrium,zirconium,niobium,molybdenum,technetium,ruthenium,rhodium,palladium,cadmium,indium,antimony,tellurium,xenon,cesium|caesium,barium,lanthanum,cerium,praseodymium,neodymium,promethium,samarium,europium,gadolinium,terbium,dysprosium,holmium,erbium,thulium,ytterbium,lutetium,hafnium,tantalum,rhenium,osmium,iridium,thallium,bismuth,polonium,astatine,francium,radium,actinium,thorium,protactinium,neptunium,americium,curium,berkelium,californium,einsteinium,fermium,mendelevium,nobelium,lawrencium,rutherfordium,dubnium,seaborgium,bohrium,hassium,meitnerium,darmstadtium,roentgenium,copernicium,nihonium,flerovium,moscovium,livermorium,tennessine,oganesson"],
 ["Name a US state","california,texas,florida,new york,hawaii,alaska,ohio,washington,georgia,arizona,nevada,colorado,michigan,illinois,oregon,utah,montana,idaho,wyoming,maine,vermont,new hampshire,massachusetts,rhode island,connecticut,new jersey,pennsylvania,delaware,maryland,virginia,west virginia,north carolina,south carolina,tennessee,kentucky,alabama,mississippi,louisiana,arkansas,missouri,iowa,minnesota,wisconsin,indiana,kansas,nebraska,oklahoma,new mexico,north dakota,south dakota"],
-["Name an NFL team","cowboys|dallas cowboys,patriots|new england patriots,chiefs|kansas city chiefs,packers|green bay packers,eagles|philadelphia eagles,steelers|pittsburgh steelers,49ers|niners|san francisco 49ers,bills|buffalo bills,ravens|baltimore ravens,giants|new york giants,jets|new york jets,dolphins|miami dolphins,bears|chicago bears,lions|detroit lions,vikings|minnesota vikings,broncos|denver broncos,raiders|las vegas raiders,chargers|los angeles chargers,rams|los angeles rams,seahawks|seattle seahawks,cardinals|arizona cardinals,falcons|atlanta falcons,saints|new orleans saints,buccaneers|bucs|tampa bay buccaneers,panthers|carolina panthers,commanders|washington commanders,bengals|cincinnati bengals,browns|cleveland browns,texans|houston texans,colts|indianapolis colts,jaguars|jacksonville jaguars,titans|tennessee titans"],
-["Name an NBA team","lakers|los angeles lakers,celtics|boston celtics,warriors|golden state warriors,bulls|chicago bulls,heat|miami heat,knicks|new york knicks,nets|brooklyn nets,76ers|sixers|philadelphia 76ers,raptors|toronto raptors,bucks|milwaukee bucks,cavaliers|cavs|cleveland cavaliers,pistons|detroit pistons,pacers|indiana pacers,hawks|atlanta hawks,hornets|charlotte hornets,magic|orlando magic,wizards|washington wizards,nuggets|denver nuggets,timberwolves|wolves|minnesota timberwolves,thunder|oklahoma city thunder,trail blazers|blazers|portland trail blazers,jazz|utah jazz,suns|phoenix suns,clippers|la clippers|los angeles clippers,kings|sacramento kings,mavericks|mavs|dallas mavericks,rockets|houston rockets,grizzlies|memphis grizzlies,pelicans|new orleans pelicans,spurs|san antonio spurs"],
+["Name an NFL team (no city)","cowboys|dallas cowboys,patriots|new england patriots,chiefs|kansas city chiefs,packers|green bay packers,eagles|philadelphia eagles,steelers|pittsburgh steelers,49ers|niners|san francisco 49ers,bills|buffalo bills,ravens|baltimore ravens,giants|new york giants,jets|new york jets,dolphins|miami dolphins,bears|chicago bears,lions|detroit lions,vikings|minnesota vikings,broncos|denver broncos,raiders|las vegas raiders,chargers|los angeles chargers,rams|los angeles rams,seahawks|seattle seahawks,cardinals|arizona cardinals,falcons|atlanta falcons,saints|new orleans saints,buccaneers|bucs|tampa bay buccaneers,panthers|carolina panthers,commanders|washington commanders,bengals|cincinnati bengals,browns|cleveland browns,texans|houston texans,colts|indianapolis colts,jaguars|jacksonville jaguars,titans|tennessee titans"],
+["Name an NBA team (no city)","lakers|los angeles lakers,celtics|boston celtics,warriors|golden state warriors,bulls|chicago bulls,heat|miami heat,knicks|new york knicks,nets|brooklyn nets,76ers|sixers|philadelphia 76ers,raptors|toronto raptors,bucks|milwaukee bucks,cavaliers|cavs|cleveland cavaliers,pistons|detroit pistons,pacers|indiana pacers,hawks|atlanta hawks,hornets|charlotte hornets,magic|orlando magic,wizards|washington wizards,nuggets|denver nuggets,timberwolves|wolves|minnesota timberwolves,thunder|oklahoma city thunder,trail blazers|blazers|portland trail blazers,jazz|utah jazz,suns|phoenix suns,clippers|la clippers|los angeles clippers,kings|sacramento kings,mavericks|mavs|dallas mavericks,rockets|houston rockets,grizzlies|memphis grizzlies,pelicans|new orleans pelicans,spurs|san antonio spurs"],
 ["Name a dinosaur","tyrannosaurus rex|t rex|tyrannosaurus,triceratops,velociraptor|raptor,stegosaurus,brachiosaurus,spinosaurus,ankylosaurus,diplodocus,brontosaurus,pterodactyl,apatosaurus,allosaurus,parasaurolophus,iguanodon,pachycephalosaurus,carnotaurus,giganotosaurus,dilophosaurus,compsognathus,gallimimus,deinonychus,therizinosaurus,utahraptor,baryonyx,oviraptor,microraptor,archaeopteryx,protoceratops,styracosaurus,maiasaura,edmontosaurus,argentinosaurus,coelophysis,herrerasaurus,eoraptor,ceratosaurus,megalosaurus,troodon,albertosaurus,kentrosaurus,corythosaurus,lambeosaurus,suchomimus,amargasaurus,sauropelta,euoplocephalus,nodosaurus,psittacosaurus,irritator,yutyrannus,mapusaurus,dracorex,stygimoloch,mamenchisaurus,patagotitan,dreadnoughtus,sinosauropteryx,quetzalcoatlus"],
 ["Name a Greek or Roman god","zeus,poseidon,hades,athena,apollo,aphrodite,ares,hermes,hera,artemis,demeter,dionysus,hephaestus,hestia,persephone,jupiter,neptune,pluto,mars,venus,mercury,minerva,juno,diana,vulcan,bacchus,ceres,vesta,cupid,eros,nike,hecate,helios,selene,eos,nyx,gaia,uranus,cronus|kronos,rhea,prometheus,atlas,hypnos,thanatos,nemesis,tyche,pan,morpheus,janus,saturn,aurora,fortuna,iris,hebe,asclepius,triton,oceanus,hyperion,themis,mnemosyne,priapus,eris,phobos,deimos,boreas,zephyrus,chaos,erebus"],
 ["Name a bone in the human body","skull|cranium,femur,rib,spine|vertebra|vertebrae|backbone,tibia,fibula,humerus,radius,ulna,pelvis,sternum,clavicle|collarbone,scapula|shoulder blade,patella|kneecap,jaw|mandible|jawbone,maxilla,coccyx|tailbone,sacrum,phalanges|phalanx,metacarpals,metatarsals,carpals,tarsals,calcaneus|heel bone,talus,hyoid,stapes|stirrup,incus|anvil,malleus|hammer,ethmoid,sphenoid,occipital,parietal,temporal,frontal,zygomatic|cheekbone,nasal,lacrimal,vomer,palatine,atlas,axis,ilium,ischium,pubis,scaphoid,lunate,triquetrum,pisiform,trapezium,trapezoid,capitate,hamate,cuboid,navicular,cuneiform,sesamoid"],
@@ -427,7 +494,6 @@ const RAW=[
 ["Name a car brand","toyota,ford,honda,chevrolet|chevy,bmw,tesla,mercedes|mercedes benz,audi,nissan,jeep,volkswagen|vw,hyundai,kia,subaru,lexus,ferrari,lamborghini,porsche,dodge,mazda,volvo,cadillac,gmc,buick,chrysler,ram,lincoln,acura,infiniti,jaguar,land rover,mini,fiat,alfa romeo,maserati,bentley,rolls royce,bugatti,mclaren,aston martin,lotus,genesis,mitsubishi,suzuki,peugeot,renault,citroen,skoda,seat,rivian,lucid,polestar,koenigsegg,pagani,saab,pontiac,hummer,oldsmobile,plymouth,smart,tata,byd,dacia,lada"],
 ["Name a language","english,spanish,french,mandarin|chinese,german,japanese,italian,portuguese,russian,arabic,korean,hindi,dutch,greek,latin,swedish,turkish,hebrew,polish,vietnamese,tagalog|filipino,cantonese,bengali,urdu,punjabi,swahili,thai,indonesian,persian|farsi,norwegian,danish,finnish,ukrainian,czech,hungarian,romanian,irish|gaelic,welsh,sign language|asl,esperanto,malay,tamil,telugu,marathi,gujarati,yoruba,igbo,zulu,xhosa,amharic,somali,hausa,pashto,kurdish,armenian,georgian,mongolian,tibetan,nepali,sinhala,khmer,lao,burmese,hawaiian,maori,navajo,cherokee,quechua,guarani,icelandic,basque,catalan,galician,serbian,croatian,bulgarian,slovak,slovenian,lithuanian,latvian,estonian,albanian,maltese,yiddish,sanskrit,klingon"],
 ["Name a currency","dollar,euro,pound,yen,peso,rupee,franc,yuan|renminbi,ruble|rouble,won,real,krona,krone,lira,rand,dinar,dirham,shekel,baht,dong,ringgit,rupiah,zloty,forint,koruna,lev,leu,kuna,hryvnia,lari,dram,manat,tenge,som,riyal,rial,taka,kyat,kip,riel,naira,cedi,shilling,birr,kwacha,pula,loti,lilangeni,ariary,ouguiya,dalasi,leone,kina,vatu,tala,paanga,gourde,colon,quetzal,lempira,cordoba,balboa,guarani,boliviano,sol,bitcoin,doubloon,drachma,deutsche mark|mark,guilder,escudo,peseta"],
-["Name a famous scientist","einstein|albert einstein,newton|isaac newton,darwin|charles darwin,galileo|galileo galilei,marie curie|curie,nikola tesla|tesla,thomas edison|edison,stephen hawking|hawking,aristotle,copernicus,kepler|johannes kepler,louis pasteur|pasteur,gregor mendel|mendel,niels bohr|bohr,richard feynman|feynman,michael faraday|faraday,james clerk maxwell|maxwell,oppenheimer,heisenberg,schrodinger,max planck|planck,enrico fermi|fermi,rutherford,john dalton|dalton,lavoisier,mendeleev,edwin hubble|hubble,carl sagan|sagan,ada lovelace|lovelace,alan turing|turing,rosalind franklin,james watson|watson,francis crick|crick,jane goodall|goodall,archimedes,pythagoras,euclid,hippocrates,alexander fleming|fleming,edward jenner|jenner,jonas salk|salk,robert boyle|boyle,robert hooke|hooke,leeuwenhoek,linnaeus,lamarck,humboldt,lord kelvin|kelvin,joule,ohm,volta,ampere,celsius,fahrenheit,doppler,hertz,emmy noether|noether,paul dirac|dirac,pauli,lise meitner|meitner,chandrasekhar,ramanujan,neil degrasse tyson|tyson,bill nye"],
 ["Name a martial art","karate,judo,taekwondo,kung fu,jiu jitsu|brazilian jiu jitsu|bjj,boxing,muay thai,kickboxing,aikido,wrestling,mma|mixed martial arts,krav maga,capoeira,sumo,fencing,hapkido,kendo,wing chun,tai chi,sambo,savate,eskrima|kali|arnis,silat,jeet kune do,systema,ninjutsu,kenpo,kyokushin,shotokan,iaido,kyudo,bojutsu,vale tudo,lethwei,bokator,pankration,glima,bartitsu,shaolin,baguazhang,xingyiquan,sanda|sanshou,hwa rang do,tang soo do,catch wrestling,greco roman wrestling,luta livre"],
 ["Name an insect","ant,bee,butterfly,fly,mosquito,ladybug,beetle,grasshopper,cricket,dragonfly,moth,wasp,cockroach,termite,firefly,flea,caterpillar,praying mantis|mantis,stick insect|walking stick,cicada,hornet,gnat,louse|lice,aphid,weevil,earwig,silverfish,katydid,locust,horsefly,damselfly,mayfly,lacewing,stink bug,june bug,dung beetle,stag beetle,scarab,bumblebee,yellow jacket,monarch butterfly,luna moth,hercules beetle,goliath beetle,water strider,boxelder bug,leafhopper,thrips,bed bug,fruit fly,crane fly,mealybug,assassin bug,antlion,cockchafer"],
 ["Name a flower","rose,tulip,sunflower,daisy,lily,orchid,daffodil,carnation,lavender,poppy,dandelion,hibiscus,lilac,peony,marigold,iris,violet,jasmine,chrysanthemum,hydrangea,gardenia,magnolia,lotus,begonia,petunia,zinnia,dahlia,aster,azalea,camellia,geranium,pansy,snapdragon,gladiolus,hyacinth,freesia,gerbera,anemone,ranunculus,bluebell,buttercup,morning glory,forget me not,foxglove,cosmos,crocus,amaryllis,bougainvillea,protea,edelweiss,plumeria|frangipani,wisteria,larkspur,delphinium,calla lily,bird of paradise,honeysuckle,primrose,sweet pea,cornflower,clematis,oleander,verbena,yarrow,heather,alstroemeria,lisianthus,rafflesia|corpse flower"],
@@ -443,7 +509,47 @@ const RAW=[
 ["Name a dog breed","labrador|lab|labrador retriever,golden retriever,german shepherd,poodle,bulldog,beagle,chihuahua,husky|siberian husky,pug,dachshund,rottweiler,boxer,corgi,shih tzu,pitbull|pit bull,great dane,yorkshire terrier|yorkie,border collie,doberman,australian shepherd,cocker spaniel,maltese,pomeranian,bernese mountain dog,saint bernard,greyhound,dalmatian,mastiff,akita,shiba inu,newfoundland,basset hound,bloodhound,whippet,schnauzer,samoyed,chow chow,weimaraner,vizsla,rhodesian ridgeback,bichon frise,cavalier king charles spaniel,staffordshire bull terrier,jack russell terrier,irish wolfhound,alaskan malamute,english springer spaniel,xoloitzcuintli,portuguese water dog,shar pei,basenji"],
 ["Name a job","teacher,doctor,nurse,firefighter,police officer,lawyer,chef,engineer,pilot,dentist,farmer,accountant,architect,plumber,electrician,carpenter,mechanic,veterinarian,pharmacist,scientist,astronaut,journalist,photographer,librarian,cashier,waiter,software engineer|programmer,musician,actor,paramedic,surgeon,psychologist,therapist,anesthesiologist,orthodontist,meteorologist,archaeologist,paleontologist,cartographer,sommelier,locksmith,blacksmith,zookeeper,lifeguard,translator,interpreter,economist,statistician,physical therapist,real estate agent,flight attendant,air traffic controller,sports agent,athletic trainer,actuary,glassblower,taxidermist,ferrier|farrier,cooper,chimney sweep,auctioneer,mortician,stenographer"],
 ["Name a type of weather","rain,snow,sunny,cloudy,wind,storm,thunder,lightning,fog,hail,tornado,hurricane,sleet,drizzle,blizzard,rainbow,heat wave|heatwave,humidity,frost,mist,monsoon,typhoon,cyclone,drought,flood,thunderstorm,downpour,sandstorm,dust storm,whiteout,freezing rain,overcast,partly cloudy,gale,breeze,ice storm,polar vortex,derecho,microburst,waterspout,haboob,noreaster|nor easter,el nino,la nina,cold front,warm front,sunshower,graupel,dust devil,firenado"],
-["Name something in a kitchen","fridge|refrigerator,stove,oven,microwave,sink,toaster,knife,fork,spoon,plate,cup,bowl,pan,pot,blender,dishwasher,cutting board,spatula,kettle,coffee maker,cabinet,napkin,sponge,whisk,ladle,colander,rolling pin,oven mitt,can opener,measuring cup,grater,peeler,tongs,food processor,slow cooker,air fryer,rice cooker,garbage disposal,mixing bowl,paper towel,apron,trash can,spice rack,corkscrew,mortar and pestle,salad spinner,pizza cutter,garlic press,mandoline,stand mixer,dutch oven,wok,cast iron skillet,baster,zester,ramekin,sous vide"]
+["Name something in a kitchen","fridge|refrigerator,stove,oven,microwave,sink,toaster,knife,fork,spoon,plate,cup,bowl,pan,pot,blender,dishwasher,cutting board,spatula,kettle,coffee maker,cabinet,napkin,sponge,whisk,ladle,colander,rolling pin,oven mitt,can opener,measuring cup,grater,peeler,tongs,food processor,slow cooker,air fryer,rice cooker,garbage disposal,mixing bowl,paper towel,apron,trash can,spice rack,corkscrew,mortar and pestle,salad spinner,pizza cutter,garlic press,mandoline,stand mixer,dutch oven,wok,cast iron skillet,baster,zester,ramekin,sous vide"],
+["Name a country in Africa", "nigeria,ethiopia,kenya,south africa,morocco,algeria,ghana,tanzania,uganda,sudan,south sudan,somalia,madagascar,angola,mozambique,zambia,zimbabwe,botswana,namibia,senegal,mali,niger,chad,cameroon,ivory coast|cote divoire,libya,tunisia,rwanda,burundi,malawi,liberia,sierra leone,guinea,guinea bissau,gambia,benin,togo,burkina faso,mauritania,eritrea,djibouti,gabon,congo|republic of the congo,democratic republic of the congo|drc,central african republic,equatorial guinea,lesotho,eswatini|swaziland,cape verde|cabo verde,comoros,mauritius,seychelles,sao tome and principe"],
+["Name a country in Europe", "france,germany,italy,spain,portugal,greece,ireland,iceland,norway,sweden,finland,denmark,netherlands|holland,belgium,switzerland,austria,poland,ukraine,russia,czechia|czech republic,slovakia,hungary,romania,bulgaria,croatia,serbia,slovenia,bosnia,montenegro,albania,north macedonia|macedonia,kosovo,moldova,belarus,lithuania,latvia,estonia,luxembourg,liechtenstein,monaco,andorra,san marino,vatican city|vatican,malta,cyprus,united kingdom|uk|britain,england,scotland,wales"],
+["Name a country in Asia", "japan,india,south korea|korea,north korea,vietnam,thailand,indonesia,philippines,malaysia,singapore,cambodia,laos,myanmar|burma,bangladesh,pakistan,afghanistan,nepal,bhutan,sri lanka,maldives,mongolia,kazakhstan,uzbekistan,turkmenistan,kyrgyzstan,tajikistan,iran,iraq,syria,jordan,lebanon,israel,saudi arabia,yemen,oman,qatar,bahrain,kuwait,united arab emirates|uae,turkey,georgia,armenia,azerbaijan,taiwan,brunei,east timor|timor leste"],
+["Name a planet, moon or dwarf planet", "mercury,venus,earth,mars,jupiter,saturn,uranus,neptune,pluto,ceres,eris,haumea,makemake,moon|luna,phobos,deimos,io,europa,ganymede,callisto,titan,enceladus,mimas,rhea,iapetus,dione,tethys,hyperion,phoebe,miranda,ariel,umbriel,titania,oberon,triton,nereid,charon,amalthea,himalia,sedna,quaoar,gonggong,orcus"],
+["Name a Shakespeare play", "hamlet,macbeth,othello,king lear,romeo and juliet,julius caesar,the tempest|tempest,twelfth night,much ado about nothing,a midsummer nights dream|midsummer nights dream,the merchant of venice|merchant of venice,as you like it,the taming of the shrew|taming of the shrew,antony and cleopatra,coriolanus,titus andronicus,timon of athens,troilus and cressida,richard ii,richard iii,henry iv,henry v,henry vi,henry viii,king john,measure for measure,alls well that ends well,the comedy of errors|comedy of errors,the winters tale|winters tale,cymbeline,pericles,the two gentlemen of verona,the merry wives of windsor,loves labours lost"],
+["Name a Disney or Pixar movie", "frozen,moana,encanto,coco,up,cars,toy story,finding nemo,finding dory,the incredibles|incredibles,ratatouille,wall e|walle,inside out,brave,monsters inc,a bugs life,onward,soul,luca,turning red,elemental,the lion king|lion king,aladdin,mulan,tangled,zootopia,big hero 6,wreck it ralph,bolt,the little mermaid|little mermaid,beauty and the beast,cinderella,snow white,sleeping beauty,pinocchio,dumbo,bambi,fantasia,peter pan,lady and the tramp,the jungle book|jungle book,101 dalmatians,the aristocats|aristocats,robin hood,the fox and the hound,oliver and company,pocahontas,hercules,tarzan,lilo and stitch,the emperors new groove|emperors new groove,atlantis,treasure planet,brother bear,chicken little,meet the robinsons,the princess and the frog|princess and the frog,raya and the last dragon,wish,strange world,lightyear,the good dinosaur"],
+["Name a Harry Potter character", "harry potter|harry,hermione granger|hermione,ron weasley|ron,dumbledore|albus dumbledore,snape|severus snape,voldemort,hagrid,draco malfoy|draco,neville longbottom|neville,luna lovegood|luna,ginny weasley|ginny,fred weasley,george weasley,sirius black|sirius,remus lupin|lupin,dobby,mcgonagall,bellatrix,lucius malfoy,dolores umbridge|umbridge,cedric diggory|cedric,cho chang,hedwig,crookshanks,fawkes,buckbeak,nagini,peter pettigrew|wormtail,tonks,mad eye moody|moody,kingsley shacklebolt,arthur weasley,molly weasley,percy weasley,bill weasley,charlie weasley,dudley dursley|dudley,vernon dursley,petunia dursley,kreacher,firenze,aragog,grindelwald,gilderoy lockhart|lockhart,quirrell,slughorn,trelawney,filch,hedwig,fleur delacour,viktor krum,seamus finnigan,dean thomas,lavender brown,myrtle|moaning myrtle,nearly headless nick,peeves,griphook,ollivander,dumbledore"],
+["Name a Greek letter", "alpha,beta,gamma,delta,epsilon,zeta,eta,theta,iota,kappa,lambda,mu,nu,xi,omicron,pi,rho,sigma,tau,upsilon,phi,chi,psi,omega"],
+["Name a sea mammal", "whale,dolphin,orca|killer whale,seal,sea lion,walrus,manatee,dugong,sea otter,porpoise,narwhal,beluga,blue whale,humpback whale,sperm whale,gray whale,fin whale,minke whale,right whale,bowhead whale,pilot whale,bottlenose dolphin,elephant seal,leopard seal,harbor seal,fur seal,monk seal,polar bear,vaquita,river dolphin"],
+["Name a reptile or amphibian", "snake,lizard,turtle,tortoise,crocodile,alligator,frog,toad,salamander,newt,iguana,gecko,chameleon,komodo dragon,python,cobra,rattlesnake,boa constrictor|boa,anaconda,viper,mamba,gila monster,monitor lizard,skink,axolotl,caiman,gharial,tuatara,bearded dragon,horned lizard,basilisk,anole,garter snake,king cobra,copperhead,cottonmouth,bullfrog,tree frog,poison dart frog,cane toad,caecilian,mudpuppy,hellbender,sea turtle,leatherback,box turtle,snapping turtle,corn snake,milk snake"],
+["Name an organ in the human body", "heart,brain,lungs|lung,liver,kidney|kidneys,stomach,skin,pancreas,spleen,gallbladder,bladder,intestines|intestine,small intestine,large intestine|colon,appendix,esophagus,thyroid,eyes|eye,tongue,uterus,ovaries,prostate,adrenal gland,pituitary gland,thymus,larynx,trachea,diaphragm,tonsils,rectum,pineal gland,bone marrow,skeleton"],
+["Name a muscle in the human body", "biceps|bicep,triceps|tricep,quadriceps|quads,hamstring|hamstrings,calf|calves,glutes|gluteus maximus,abs|abdominals,pecs|pectorals,deltoid|delts,trapezius|traps,lats|latissimus dorsi,obliques,heart,diaphragm,forearm,soleus,gastrocnemius,sartorius,rotator cuff,hip flexors,adductors,abductors,rhomboids,masseter,tongue,erector spinae,serratus,tibialis anterior,iliopsoas,psoas,brachialis,orbicularis oculi,sternocleidomastoid,platysma,rectus abdominis,transverse abdominis"],
+["Name a famous mountain or volcano", "mount everest|everest,k2,kilimanjaro,denali|mount mckinley,mont blanc,matterhorn,mount fuji|fuji,mount rainier|rainier,mount st helens|st helens,vesuvius,etna,krakatoa,mauna loa,mauna kea,kilauea,aconcagua,elbrus,mount olympus|olympus,mount sinai,table mountain,ben nevis,eiger,annapurna,kangchenjunga,lhotse,makalu,cho oyu,nanga parbat,pikes peak,mount whitney|whitney,mount hood,mount shasta,half dome,el capitan,mount kenya,mount ararat,popocatepetl,cotopaxi,chimborazo,mount cook|aoraki,mount kosciuszko,stromboli,pinatubo,eyjafjallajokull,yellowstone,mount washington"],
+["Name a river", "nile,amazon,mississippi,yangtze,thames,seine,danube,rhine,ganges,colorado,missouri,ohio,hudson,rio grande,mekong,volga,congo,niger,zambezi,tigris,euphrates,jordan,indus,yellow river|huang he,columbia,snake,potomac,delaware,tennessee,arkansas,red river,st lawrence,yukon,mackenzie,orinoco,parana,loire,rhone,po,tiber,elbe,oder,vistula,dnieper,ob,lena,yenisei,murray,darling,brahmaputra,irrawaddy,shannon,thames"],
+["Name a US president (last name only)", "washington,adams,jefferson,madison,monroe,jackson,van buren,harrison,tyler,polk,taylor,fillmore,pierce,buchanan,lincoln,johnson,grant,hayes,garfield,arthur,cleveland,mckinley,roosevelt,taft,wilson,harding,coolidge,hoover,truman,eisenhower,kennedy,nixon,ford,carter,reagan,bush,clinton,obama,trump,biden"],
+["Name a famous painter or sculptor (last name only)", "picasso,van gogh,da vinci|leonardo,michelangelo,monet,rembrandt,dali,warhol,frida kahlo|kahlo,matisse,renoir,cezanne,degas,manet,raphael,botticelli,caravaggio,vermeer,goya,klimt,munch,pollock,rothko,o keeffe|okeeffe,hopper,basquiat,banksy,rodin,donatello,bernini,magritte,kandinsky,mondrian,chagall,seurat,gauguin,toulouse lautrec,el greco,velazquez,titian,durer,bosch,turner,constable,hokusai,haring,lichtenstein,koons,kusama,rivera,whistler,sargent,rockwell,bob ross|ross"],
+["Name a classical composer (last name only)", "mozart,beethoven,bach,chopin,tchaikovsky,vivaldi,handel,haydn,brahms,schubert,liszt,wagner,verdi,puccini,debussy,ravel,stravinsky,rachmaninoff,mahler,strauss,dvorak,grieg,mendelssohn,schumann,rossini,bizet,saint saens,holst,elgar,copland,gershwin,bernstein,prokofiev,shostakovich,satie,sibelius,mussorgsky,rimsky korsakov,berlioz,paganini,purcell,monteverdi,telemann,scarlatti,pachelbel,philip glass|glass,john williams|williams,hans zimmer|zimmer"],
+["Name a programming language", "python,javascript,java,c,cpp|c plus plus,csharp|c sharp,ruby,go|golang,rust,swift,kotlin,php,typescript,perl,haskell,lua,r,matlab,scala,julia,dart,elixir,erlang,clojure,lisp,scheme,fortran,cobol,pascal,basic,visual basic,assembly,sql,html,css,bash,shell,prolog,ocaml,fsharp,objective c,groovy,zig,nim,crystal,elm,solidity,scratch,logo,ada,smalltalk,delphi,apl"],
+["Name a video game console", "playstation|ps1,playstation 2|ps2,playstation 3|ps3,playstation 4|ps4,playstation 5|ps5,xbox,xbox 360,xbox one,xbox series x,nintendo switch|switch,switch 2,wii,wii u,gamecube,nintendo 64|n64,super nintendo|snes,nes|nintendo entertainment system,game boy|gameboy,game boy color,game boy advance|gba,nintendo ds|ds,3ds,psp,ps vita|vita,sega genesis|genesis,dreamcast,saturn,game gear,atari 2600|atari,steam deck,ouya,neo geo,turbografx,virtual boy,master system,colecovision,intellivision,magnavox odyssey"],
+["Name a geometric shape", "circle,square,triangle,rectangle,pentagon,hexagon,heptagon,octagon,nonagon,decagon,dodecagon,oval,ellipse,rhombus,trapezoid,parallelogram,kite,star,heart,crescent,semicircle,sphere,cube,cone,cylinder,pyramid,prism,tetrahedron,octahedron,dodecahedron,icosahedron,torus,cuboid,hemisphere,polygon,quadrilateral,scalene triangle,isosceles triangle,equilateral triangle,right triangle,arrow,cross,spiral,helix,ellipsoid,trapezium,annulus|ring"],
+["Name a unit of measurement", "meter|metre,centimeter,millimeter,kilometer,inch,foot|feet,yard,mile,gram,kilogram,pound,ounce,ton|tonne,liter|litre,milliliter,gallon,quart,pint,cup,tablespoon,teaspoon,second,minute,hour,day,week,year,decade,century,millennium,celsius,fahrenheit,kelvin,degree,joule,calorie,watt,volt,ampere|amp,ohm,newton,pascal,hertz,decibel,byte,bit,kilobyte,megabyte,gigabyte,terabyte,acre,hectare,knot,light year,parsec,nautical mile,furlong,fathom,carat,horsepower,mole,lumen,candela,radian"],
+["Name a mythological creature", "dragon,unicorn,phoenix,griffin|gryphon,mermaid,centaur,minotaur,pegasus,hydra,medusa,cyclops,kraken,sphinx,chimera,cerberus,harpy,siren,basilisk,yeti,bigfoot|sasquatch,loch ness monster|nessie,vampire,werewolf,zombie,ghost,banshee,leprechaun,fairy,elf,dwarf,troll,ogre,goblin,gnome,pixie,genie|djinn,golem,wendigo,chupacabra,kitsune,tengu,kappa,thunderbird,manticore,satyr,faun,nymph,valkyrie,selkie,kelpie,wyvern,hippogriff,leviathan,behemoth,roc,cockatrice,dryad,gorgon,titan"],
+["Name a breakfast food", "pancakes,waffles,eggs,bacon,sausage,toast,cereal,oatmeal,bagel,muffin,croissant,french toast,hash browns,omelet|omelette,yogurt,granola,smoothie,grits,biscuits and gravy|biscuits,burrito|breakfast burrito,eggs benedict,scrambled eggs,fried eggs,crepes,porridge,donut,cinnamon roll,scone,english muffin,danish,quiche,frittata,shakshuka,huevos rancheros,chilaquiles,congee,avocado toast,acai bowl,corned beef hash,home fries,breakfast sandwich,poptart|pop tart,cream of wheat,kippers,black pudding,full english,beignets,blintzes,dutch baby"],
+["Name a type of bread", "baguette,sourdough,rye,pumpernickel,brioche,challah,ciabatta,focaccia,naan,pita,tortilla,bagel,croissant,cornbread,banana bread,white bread,wheat bread,whole wheat,multigrain,english muffin,biscuit,roll,dinner roll,pretzel,flatbread,lavash,matzo,chapati,roti,paratha,injera,arepa,bao,pan dulce,soda bread,zucchini bread,monkey bread,garlic bread,breadstick,crumpet,scone,stollen,panettone,babka,kaiser roll,hoagie roll,potato bread,texas toast,hardtack,damper,bannock"],
+["Name a nut or seed", "peanut,almond,cashew,walnut,pecan,pistachio,hazelnut,macadamia,brazil nut,pine nut,chestnut,acorn,coconut,sunflower seed,pumpkin seed,sesame seed,chia seed,flax seed,hemp seed,poppy seed,quinoa,mustard seed,caraway,cumin seed,fennel seed,coriander seed,watermelon seed,apple seed,kola nut,betel nut,candlenut,tiger nut,sacha inchi,lotus seed,sunflower"],
+["Name a rock or mineral", "granite,basalt,marble,limestone,sandstone,slate,shale,obsidian,pumice,quartz,feldspar,mica,calcite,gypsum,talc,diamond,graphite,halite|salt,pyrite,hematite,magnetite,malachite,azurite,fluorite,galena,bauxite,coal,chalk,flint,chert,gneiss,schist,quartzite,conglomerate,breccia,tuff,andesite,rhyolite,diorite,gabbro,dolomite,serpentine,jasper,agate,opal,topaz,corundum,olivine,garnet,turquoise,lapis lazuli,soapstone,travertine,geode"],
+["Name a famous landmark (no cities)", "eiffel tower,statue of liberty,big ben,colosseum,great wall of china|great wall,taj mahal,machu picchu,pyramids|great pyramid,stonehenge,leaning tower of pisa,sydney opera house,golden gate bridge,mount rushmore,christ the redeemer,petra,angkor wat,chichen itza,acropolis,parthenon,buckingham palace,kremlin,red square,louvre,notre dame,sagrada familia,brandenburg gate,burj khalifa,empire state building,space needle,hollywood sign,grand canyon,niagara falls,times square,white house,lincoln memorial,washington monument,alcatraz,tower bridge,tower of london,neuschwanstein castle,arc de triomphe,forbidden city,easter island|moai,sphinx,hagia sophia,blue mosque,cn tower,gateway arch,brooklyn bridge,stone mountain,uluru,victoria falls,mount fuji"],
+["Name a Marvel or DC superhero", "spider man|spiderman,iron man|ironman,captain america,thor,hulk,black widow,hawkeye,black panther,doctor strange,captain marvel,ant man,wasp,vision,scarlet witch,falcon,winter soldier,wolverine,storm,cyclops,jean grey,deadpool,daredevil,punisher,ghost rider,silver surfer,groot,rocket,star lord,gamora,drax,shang chi,moon knight,ms marvel,she hulk,superman,batman,wonder woman,flash,aquaman,green lantern,cyborg,shazam,martian manhunter,supergirl,batgirl,robin,nightwing,green arrow,catwoman,hawkman,blue beetle,static,booster gold,beast boy,raven,starfire"],
+["Name a type of boat or ship", "canoe,kayak,sailboat,yacht,rowboat,speedboat,motorboat,ferry,cruise ship,tugboat,barge,submarine,aircraft carrier,battleship,destroyer,frigate,cruiser,galleon,schooner,catamaran,trimaran,gondola,raft,dinghy,pontoon,houseboat,fishing boat,trawler,tanker,cargo ship,container ship,freighter,steamboat,paddle boat,riverboat,junk,dhow,longship,viking ship,trireme,clipper,sloop,ketch,canal boat,narrowboat,hovercraft,jet ski,lifeboat,icebreaker,ocean liner,coracle,punt,airboat,pirate ship"],
+["Name a piece of clothing", "shirt,pants,jeans,shorts,skirt,dress,jacket,coat,sweater,hoodie,sweatshirt,blazer,vest,cardigan,t shirt|tshirt,tank top,polo,blouse,leggings,overalls,jumpsuit,romper,pajamas,robe,socks,shoes,boots,sneakers,sandals,slippers,heels,loafers,hat,cap,beanie,scarf,gloves,mittens,belt,tie,bow tie,suit,tuxedo,kilt,sari,kimono,poncho,cape,parka,raincoat,windbreaker,trench coat,swimsuit,bikini,underwear,bra,boxers,briefs,tights,stockings,sweatpants,joggers,cargo pants,chinos,khakis,turtleneck,crop top,tunic,sarong,apron,uniform,onesie"],
+["Name a dance style", "ballet,tap,jazz,hip hop,salsa,tango,waltz,foxtrot,swing,lindy hop,breakdancing|breaking,ballroom,cha cha,rumba,samba,merengue,bachata,flamenco,polka,square dance,line dance,contemporary,modern,disco,twist,charleston,jive,quickstep,paso doble,mambo,zumba,krump,voguing|vogue,popping,locking,tutting,shuffle,moonwalk,macarena,conga,limbo,belly dance,bhangra,kathak,bharatanatyam,hula,haka,irish dance|riverdance,clogging,can can,kpop,twerking,floss,electric slide,cupid shuffle"],
+["Name a famous author (last name only)", "shakespeare,austen,dickens,twain,hemingway,tolkien,rowling,orwell,king,poe,fitzgerald,steinbeck,faulkner,woolf,bronte,tolstoy,dostoevsky,kafka,homer,dante,cervantes,hugo,dumas,verne,wells,huxley,bradbury,asimov,vonnegut,salinger,morrison,angelou,lee,christie,doyle,lewis,dahl,seuss,carroll,wilde,joyce,beckett,chaucer,milton,thoreau,emerson,whitman,dickinson,frost,melville,hawthorne,alcott,shelley,stoker,collins,riordan,martin,gaiman,pratchett,atwood,marquez,murakami,camus,sartre"],
+["Name an ocean or sea", "pacific,atlantic,indian,arctic,southern,mediterranean,caribbean,red sea,dead sea,black sea,caspian sea,north sea,baltic sea,aegean sea,adriatic sea,ionian sea,tyrrhenian sea,arabian sea,south china sea,east china sea,sea of japan,yellow sea,coral sea,tasman sea,bering sea,barents sea,norwegian sea,labrador sea,sargasso sea,weddell sea,ross sea,beaufort sea,irish sea,celtic sea,sea of okhotsk,andaman sea,java sea,philippine sea,gulf of mexico,bay of bengal,hudson bay,persian gulf,salton sea,sea of galilee,aral sea"],
+["Name a holiday or festival", "christmas,halloween,thanksgiving,easter,hanukkah,diwali,ramadan,eid,passover,new years|new years eve,valentines day,st patricks day,independence day|fourth of july,memorial day,labor day,veterans day,mothers day,fathers day,kwanzaa,chinese new year|lunar new year,day of the dead|dia de los muertos,mardi gras,carnival,holi,oktoberfest,rosh hashanah,yom kippur,purim,cinco de mayo,boxing day,groundhog day,april fools day,earth day,juneteenth,martin luther king day|mlk day,presidents day,columbus day,hogmanay,bastille day,canada day,australia day,songkran,obon,mid autumn festival,lantern festival,vesak,lohri,pongal,navratri,durga puja,burning man,coachella,saint nicholas day,epiphany,lent,good friday,all saints day"],
+["Name a science that ends in \"ology\"", "biology,geology,psychology,sociology,anthropology,archaeology,ecology,zoology,theology,astrology,cardiology,neurology,oncology,dermatology,radiology,pathology,cosmology,meteorology,seismology,volcanology,paleontology,mythology,criminology,entomology,ornithology,ichthyology,herpetology,mycology,virology,immunology,microbiology,toxicology,pharmacology,physiology,morphology,etymology,musicology,methodology,technology,epidemiology,hematology,urology,gynecology,ophthalmology,audiology,gerontology,cytology,histology,embryology,genealogy,egyptology,climatology,hydrology,limnology,oceanology,mineralogy,petrology,primatology,graphology,numerology,ufology,cryptozoology,kinesiology,phonology,terminology"],
+["Name a word that rhymes with \"light\"", "night,right,bright,fight,sight,might,tight,white,kite,bite,write,height,flight,knight,fright,quite,spite,site,slight,plight,blight,despite,delight,tonight,polite,ignite,invite,excite,unite,recite,midnight,sunlight,daylight,spotlight,highlight,flashlight,moonlight,starlight,twilight,goodnight,kryptonite,dynamite,termite,satellite,appetite,parasite,meteorite,erudite,trite,smite,rite,wright,sprite,byte,mite,height"],
+["Name a word that rhymes with \"cake\"", "bake,make,take,lake,snake,shake,wake,fake,rake,stake,steak,break,brake,flake,quake,ache,sake,drake,awake,mistake,earthquake,snowflake,cupcake,pancake,handshake,milkshake,keepsake,remake,intake,outtake,partake,forsake,namesake,heartache,headache,toothache,stomachache,daybreak,jailbreak,overtake,uptake,cheesecake,fruitcake,shortcake,beefsteak,clambake,mandrake,opaque"],
+["Name a breed of cat", "siamese,persian,maine coon,ragdoll,bengal,sphynx,british shorthair,scottish fold,abyssinian,birman,russian blue,american shorthair,exotic shorthair,devon rex,cornish rex,norwegian forest cat,siberian,burmese,tonkinese,himalayan,manx,savannah,oriental,turkish angora,turkish van,egyptian mau,ocicat,chartreux,balinese,bombay,munchkin,ragamuffin,selkirk rex,somali,korat,singapura,havana brown,toyger,lykoi,laperm,snowshoe,pixiebob,tabby,calico,tortoiseshell"],
+["Name a famous athlete (last name only)", "jordan,lebron|james,kobe|bryant,curry,brady,manning,mahomes,ruth,jeter,ohtani,messi,ronaldo,pele,maradona,beckham,mbappe,neymar,federer,nadal,djokovic,serena|williams,woods,nicklaus,ali,tyson,bolt,phelps,biles,owens,gretzky,crosby,ovechkin,shaq|oneal,kareem|abdul jabbar,bird,magic|johnson,durant,giannis,jokic,wembanyama,gronkowski,rice,montana,payton,sanders,jackie robinson|robinson,aaron|hank aaron,trout,judge,senna,hamilton,verstappen,schumacher,ledecky,lewis,comaneci,zidane,cruyff,beckenbauer,kane,salah,haaland,clark,dhoni,tendulkar"],
+["Name a famous scientist (last name only)", "einstein,newton,darwin,galileo,curie,tesla,edison,hawking,copernicus,kepler,pasteur,mendel,bohr,feynman,faraday,maxwell,oppenheimer,heisenberg,schrodinger,planck,fermi,dirac,rutherford,mendeleev,lavoisier,boyle,hooke,archimedes,pythagoras,euclid,hubble,sagan,goodall,turing,lovelace,franklin,watson,crick,salk,fleming,jenner,lister,nobel,volta,ampere,ohm,kelvin,joule,celsius,fahrenheit,linnaeus,humboldt,leeuwenhoek,hippocrates,avicenna,tyson,noether,meitner,hopper,carson,banneker,carver"],
 ];
 const EXTRA={"Name a superpower": "super hearing,sonic scream,wall crawling,wall climbing,web slinging,ice powers|cryokinesis,electricity|electrokinesis,pyrokinesis,hydrokinesis,magnetism,density control,duplication|cloning,phasing|intangibility,size changing,growing,danger sense|spider sense,energy blasts,heat vision,freeze breath,photographic memory,omniscience,luck manipulation,reality warping,power absorption,power mimicry,mind blast,astral projection,levitation,portals,healing factor,camouflage,talking to animals,plant control,earth control,wind control,light manipulation,shadow manipulation,sound manipulation,gravity control,technopathy,dream walking,possession,super agility,super stamina,enhanced senses,echolocation,flight", "Name a martial art": "judo,sumo,kalaripayattu,lethwei,pencak silat,yaw yan,bando,shorinji kempo,taijutsu,jujutsu,goju ryu,wado ryu,shito ryu,choy li fut,hung gar,xingyiquan,sanda|sanshou,muay boran,krabi krabong,tang soo do,kuk sool won,hwa rang do,ssireum,taekkyon,laamb,dambe,nguni stick fighting,canne de combat,catch wrestling,greco roman wrestling,freestyle wrestling,shootfighting,luta livre,defendu,haidong gumdo,arnis,zui quan|drunken boxing", "Name a type of pasta": "elbow macaroni|elbows,spaghettini,linguini,mafalde,ziti rigati,mezze maniche,trofie,casarecce,lumache,conchiglioni,jumbo shells,anelli,alphabet pasta,risoni,fregola,pici,garganelli,maltagliati,agnolotti,cappelletti,mezzelune,sacchetti,tortelloni,cavatelli,malloreddus,lasagnette,reginette,calamarata,mostaccioli,penne rigate,ruote,farfalline,stringozzi,tagliolini,fettuccelle,egg noodles", "Name a type of weather": "rain shower|shower,snow flurries|flurries,graupel,lake effect snow,squall,sunshower,dew,smog,haze,cold snap,cold front,warm front,chinook,sirocco,mistral,santa ana winds,dust devil,funnel cloud,hoarfrost,rime,ice pellets,clear skies|clear,muggy,scorcher,cloudburst,deluge,tropical storm,bomb cyclone,atmospheric river,thundersnow,ball lightning,aurora,heat lightning", "Name something with a shell": "nut,sea snail,ostrich egg,quail egg,lobster tail,mollusk,tortoise beetle,pill bug|roly poly,woodlouse,sea turtle,box turtle,snapping turtle,bullet,cartridge,shotgun shell,taco shell,pie,pistachio nut,scarab beetle,ladybug,coconut crab,king crab,blue crab,razor clam,geoduck,chiton,sand dollar,argonaut,seed", "Name a dog breed": "french bulldog,english bulldog,labradoodle,goldendoodle,cavalier king charles spaniel|cavalier,bichon frise,schnauzer,miniature schnauzer,boston terrier,havanese,shetland sheepdog|sheltie,weimaraner,vizsla,whippet,basset hound,bloodhound,irish setter,english setter,afghan hound,borzoi,samoyed,alaskan malamute,chow chow,shar pei,lhasa apso,papillon,jack russell terrier,bull terrier,staffordshire bull terrier,west highland terrier|westie,scottish terrier|scottie,airedale,cane corso,belgian malinois,rhodesian ridgeback,basenji,pekingese,italian greyhound,old english sheepdog,newfoundland,leonberger,great pyrenees,australian cattle dog|blue heeler,pembroke welsh corgi,cardigan welsh corgi,brittany,springer spaniel,coonhound,bluetick coonhound,saluki,xoloitzcuintli|xolo,komondor,puli", "Name something that is yellow": "lemon peel,school pencil,caution sign,banana peel,yellow submarine,big bird,pikachu,spongebob,minion,tweety,the simpsons,homer simpson,bart simpson,canary diamond,goldfinch,yellow jacket,corn on the cob,dijon mustard,butternut squash,yellow pepper,lemon drop,pina colada,mac and cheese,french fries,yellow card,taxi sign,legal pad,hazard sign,sunflower seeds,golden retriever,peeps,blonde hair,straw,hay,wheat,gold coin,trophy,school zone sign,yellow rose,buttercup,forsythia,tennis ball", "Name a gemstone": "black opal,fire opal,pink sapphire,star sapphire,blue topaz,imperial topaz,demantoid,tsavorite,rhodolite,spessartine,chrysoprase,chalcedony,heliotrope,prehnite,andalusite,apatite,benitoite,painite,red beryl,taaffeite,grandidierite,musgravite,jadeite,nephrite,larimar,charoite,sugilite,ametrine,smoky quartz,rutilated quartz,aventurine,amazonite,howlite,unakite,coral,jet,ammolite,moldavite,cats eye", "Name a cheese": "string cheese,velveeta,cheez whiz,american cheese,colby,pepper jack,swiss cheese,baby swiss,smoked gouda,aged cheddar,white cheddar,sharp cheddar,mozzarella di bufala|buffalo mozzarella,stracciatella,scamorza,caciocavallo,grana padano,parmigiano reggiano,pecorino romano,ricotta salata,queso blanco,queso panela|panela,chihuahua cheese,cheshire,wensleydale,double gloucester,red leicester,caerphilly,lancashire,shropshire blue,danish blue,cambozola,epoisses,reblochon,morbier,tomme,saint andre,boursin,neufchatel,mimolette,leerdammer,appenzeller,tete de moine,vacherin,feta,kasseri,graviera,labneh,cheese curds,quark,brunost,gjetost,juustoleipa|bread cheese,provolone", "Name an insect": "honeybee|honey bee,carpenter bee,carpenter ant,fire ant,bullet ant,army ant,leafcutter ant,mud dauber,paper wasp,tarantula hawk,assassin bug,water strider,water boatman,backswimmer,giant water bug,boll weevil,click beetle,ground beetle,tiger beetle,rhinoceros beetle,hercules beetle,goliath beetle,bombardier beetle,blister beetle,japanese beetle,longhorn beetle,whirligig beetle,leafhopper,treehopper,planthopper,spittlebug,thrips,mealybug,scale insect,bed bug,kissing bug,botfly,fruit fly,house fly|housefly,crane fly,dobsonfly,stonefly,caddisfly,scorpionfly,antlion,mole cricket,camel cricket,cave cricket,luna moth,atlas moth,silkworm|silk moth,swallowtail,painted lady,cabbage white,hawk moth,sphinx moth", "Name something that can fly": "airship,zeppelin,seaplane,biplane,fighter jet,space shuttle,satellite,paper plane,dandelion seed,maple seed,leaf,bubble,firework,arrow,bullet,cannonball,golf ball,baseball,football,shuttlecock|birdie,model rocket,quadcopter,jetpack,wingsuit,paraglider,flying carpet,broomstick,peter pan,tinker bell,iron man,thor,flying fox,sugar glider,colugo,flying snake,flying lemur,gnat,locust,cicada,cockatoo,bald eagle,condor,albatross,stork,goose", "Name something with buttons": "cardigan,trench coat,peacoat,denim jacket,dress shirt,overalls,onesie,duvet cover,pillow case,sofa|couch,mattress,accordion,clarinet,saxophone,trumpet,piano accordion,doll,teddy bear,snowman,gingerbread man,keypad,phone keypad,smartwatch,fitness tracker,tablet,laptop,joystick,stopwatch,thermostat,treadmill,car stereo,car key|key fob,garage door opener,tv remote,walkie talkie,typewriter,toaster oven,coffee machine,espresso machine,slot machine,pinball machine,parking meter,electric guitar pedal|guitar pedal,mixing board,hearing aid,baby monitor", "Name a bone in the human body": "hip bone|hip,ilium,ischium,pubis,cheekbone|zygomatic,nasal bone,lacrimal bone,palatine bone,vomer,occipital bone,parietal bone,frontal bone,temporal bone,atlas,axis,cervical vertebrae,thoracic vertebrae,lumbar vertebrae,floating rib,true rib,false rib,xiphoid process,manubrium,scaphoid,lunate,triquetrum,pisiform,trapezium,trapezoid,capitate,hamate,cuboid,navicular,cuneiform,sesamoid,ankle bone,wrist bone,toe bone,finger bone,shin bone|shinbone,thigh bone|thighbone,funny bone,breastbone", "Name something in a kitchen": "stand mixer,hand mixer,salad spinner,mandoline,zester,garlic press,pizza cutter,meat thermometer,kitchen scale,baking sheet,muffin tin,loaf pan,cake pan,pie dish,casserole dish,dutch oven,wok,skillet|frying pan,saucepan,stockpot,pressure cooker,instant pot,steamer,griddle,waffle iron,toaster oven,range hood,freezer,ice maker,spice rack,knife block,dish rack,dish soap,trash can,recycling bin,pantry,countertop,kitchen island,cookbook,timer,teapot,mug,wine glass,pitcher,butter dish,salt shaker,pepper grinder,napkin holder,tablecloth,placemat,chopsticks,butter knife,steak knife,chefs knife,bread knife,paring knife,cleaver,meat tenderizer,mortar and pestle,funnel,sieve|strainer,baster,pastry brush,cookie cutter,cookie jar,bread box", "Name a dinosaur": "edmontosaurus,maiasaura,corythosaurus,lambeosaurus,hadrosaurus,styracosaurus,pentaceratops,protoceratops,psittacosaurus,centrosaurus,chasmosaurus,torosaurus,nodosaurus,euoplocephalus,kentrosaurus,mamenchisaurus,argentinosaurus,patagotitan,dreadnoughtus,titanosaurus,camarasaurus,supersaurus,amargasaurus,albertosaurus,gorgosaurus,daspletosaurus,tarbosaurus,yutyrannus,acrocanthosaurus,ceratosaurus,megalosaurus,cryolophosaurus,coelophysis,herrerasaurus,eoraptor,plateosaurus,troodon,dromaeosaurus,sinosauropteryx,mosasaurus,plesiosaurus,ichthyosaurus,quetzalcoatlus,pteranodon,dimetrodon", "Name a dessert": "lemon bars,blondies,snickerdoodles,chocolate chip cookies,oatmeal cookies,sugar cookies,shortbread,biscotti,madeleines,crepes,waffles,pancakes,funnel cake,beignets,zeppole,sopapillas,tres leches,arroz con leche,mochi,daifuku,dango,halo halo,gulab jamun,rasgulla,kulfi,jalebi,kheer,baklava,halva|halwa,turkish delight,lokum,pavlova,lamington,trifle,sticky toffee pudding,eton mess,spotted dick,profiteroles,croquembouche,mille feuille,napoleon,opera cake,black forest cake,sachertorte,strudel|apple strudel,linzer torte,angel food cake,pound cake,bundt cake,boston cream pie,whoopie pie,smores,rice krispie treats,ice cream sandwich,frozen yogurt,parfait,affogato,cinnamon roll,cream puff", "Name a board game": "mahjong,dominoes,parcheesi|ludo,chinese checkers,shogi,xiangqi,nine mens morris,the game of life,hungry hungry hippos,kerplunk,hedbanz,headbanz,apples to apples,cranium,balderdash,mastermind,blokus,qwirkle,splendor,dominion,7 wonders,wingspan,terraforming mars,gloomhaven,twilight imperium,root,everdell,kingdomino,sushi go,dixit,mysterium,small world,king of tokyo,betrayal at house on the hill,arkham horror,agricola,puerto rico,power grid,acquire,diplomacy,axis and allies,hero quest|heroquest,stratego,uno,sequence,rummikub,upwords,bananagrams,perfection,stop thief,sorry sliders,ticket to ride europe", "Name a fruit": "blood orange,mandarin,satsuma,ugli fruit,pomelo,yuzu,quince,medlar,loquat,soursop,cherimoya,custard apple,sapodilla,tamarind,breadfruit,feijoa,longan,salak|snake fruit,ackee,miracle fruit,acai,goji berry,mulberry,gooseberry,currant,boysenberry,huckleberry,lingonberry,cloudberry,olive,avocado,tomato,plantain,date,prune,raisin,crab apple,granny smith,honeycrisp,bartlett pear,asian pear,cactus pear|prickly pear,horned melon|kiwano,galia melon,casaba", "Name an herb or spice": "chervil,lovage,borage,sorrel,epazote,hyssop,savory,summer savory,lemon balm,lemon verbena,curry leaves,kaffir lime leaves,makrut lime leaves,annatto|achiote,asafoetida,ajwain,amchur,nigella,mace,long pepper,grains of paradise,sichuan peppercorn,white pepper,pink peppercorn,chipotle,ancho,red pepper flakes|crushed red pepper,smoked paprika,onion powder,garlic powder,mustard powder,ginger root,galangal,horseradish,wasabi,poppy seed,sesame seed,dill seed,herbes de provence,italian seasoning,five spice,ras el hanout,berbere,old bay,cajun seasoning,jerk seasoning,pumpkin spice,shichimi,togarashi,mahleb,licorice root", "Name a job": "barber,hairdresser|hairstylist,cosmetologist,tailor,seamstress,baker,butcher,bartender,barista,dishwasher,janitor|custodian,housekeeper,nanny,babysitter,tutor,professor,principal,coach,referee,umpire,athlete,lifeguard,park ranger,forest ranger,zookeeper,dog walker,groomer,florist,gardener,landscaper,roofer,welder,mason|bricklayer,painter,locksmith,security guard,soldier,sailor,marine,detective,judge,paralegal,banker,economist,financial advisor,stockbroker,real estate agent|realtor,insurance agent,secretary,receptionist,data analyst,data scientist,web developer,graphic designer,animator,video editor,film director,producer,screenwriter,author|writer,editor,translator,interpreter,social worker,counselor,pastor|priest,rabbi,imam,chiropractor,optometrist,dermatologist,pediatrician,cardiologist,neurologist,radiologist,midwife,dietitian|nutritionist,physical therapist,occupational therapist,speech therapist,truck driver,bus driver,taxi driver,delivery driver,mail carrier|mailman,pilot,flight attendant,air traffic controller,ship captain,fisherman,miner,lumberjack,rancher,cowboy,blacksmith,jeweler,watchmaker,clockmaker,magician,clown,dancer,singer,comedian,dj,model,influencer,youtuber,streamer", "Name a musical instrument": "double bass|upright bass|contrabass,electric guitar,acoustic guitar,twelve string guitar,steel guitar,lap steel,dobro,lute,zither,dulcimer,hammered dulcimer,autoharp,balalaika,bouzouki,oud,shamisen,koto,erhu,pipa,guzheng,veena,sarod,tabla,djembe,conga,bongos,cajon,snare drum,bass drum,tom tom,steel drum|steelpan,gong,chimes,tubular bells,vibraphone,celesta,organ,pipe organ,clavichord,melodica,concertina,bandoneon,ocarina,pan flute|panpipes,tin whistle,fife,bugle,cornet,flugelhorn,mellophone,alto horn,baritone horn,sarrusophone,english horn|cor anglais,bass clarinet,shofar,conch,jaw harp,kalimba|thumb piano,mbira,handpan,hang drum,cowbell,maracas,castanets,guiro,washboard,spoons,triangle,cymbal,hi hat,keytar,drum machine,theremin,vocoder", "Name a car brand": "rivian,lucid,polestar,byd,nio,xpeng,geely,great wall,chery,tata,mahindra,proton,perodua,dacia,seat,cupra,opel,vauxhall,lancia,abarth,smart,maybach,koenigsegg,pagani,rimac,lotus,morgan,tvr,ariel,caterham,saab,hummer,pontiac,oldsmobile,plymouth,saturn,mercury,scion,datsun,isuzu,daewoo,ssangyong,delorean,studebaker,packard,hudson,nash,amc,tucker,shelby,ssc,hennessey,karma,fisker,vinfast,alpine,ds,lada", "Name a vegetable": "romaine,iceberg lettuce,butter lettuce,endive,radicchio,watercress,mustard greens,turnip greens,dandelion greens,daikon,celeriac|celery root,salsify,burdock,lotus root,taro,cassava|yuca,yam,jerusalem artichoke|sunchoke,chayote,bitter melon,snow peas,snap peas|sugar snap peas,edamame,lima beans,fava beans,chickpeas,lentils,black beans,kidney beans,butternut squash,acorn squash,spaghetti squash,delicata squash,yellow squash,cherry tomato,jalapeno,habanero,poblano,serrano,banana pepper,shishito,romanesco,broccolini,broccoli rabe|rapini,napa cabbage,red cabbage,savoy cabbage,microgreens,bean sprouts,alfalfa sprouts,ramps,garlic scapes,fiddlehead,nopales,purslane,corn on the cob,baby corn,water chestnut,bamboo shoots,hearts of palm,seaweed,kelp,nori", "Name a sport": "track,cross country,marathon,triathlon,biathlon,pentathlon,heptathlon,sprinting,hurdles,long jump,high jump,triple jump,shot put,discus,javelin,hammer throw,racewalking,figure skating,speed skating,ice dancing,ski jumping,cross country skiing,alpine skiing,freestyle skiing,snowboard cross,water skiing,wakeboarding,kitesurfing,windsurfing,sailing,canoeing,kayaking,diving,synchronized swimming|artistic swimming,polo,horse racing,equestrian,show jumping,dressage,rodeo,bull riding,motocross,nascar,formula 1|formula one,rally,karting,bmx,mountain biking,skateboarding,rock climbing,bouldering,parkour,dodgeball,kickball,ultimate frisbee|ultimate,disc golf,cornhole,darts,billiards|pool,snooker,croquet,bocce,petanque,sepak takraw,kabaddi,hurling,gaelic football,australian rules football|aussie rules,netball,korfball,floorball,bandy,roller derby,sumo wrestling,judo,karate,taekwondo,esports,chess boxing,quidditch|quadball,spikeball|roundnet,padel"};
 RAW.forEach(r=>{if(EXTRA[r[0]])r[1]+=","+EXTRA[r[0]]});
@@ -454,15 +560,19 @@ const CATS=RAW.map(([q,s])=>{const seen=new Set(),list=[];s.split(",").forEach(e
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));m=Math.min(m,c[j])}if(m>max)return max+1;p=c}return p[b.length]}
 function match(cat,raw){
   const n=norm(raw);if(!n)return null;
-  for(const e of cat.list)for(const k of e.keys)if(k===n||n===k+"s"||n===k+"es"||k===n+"s")return{e,letters:n,fixed:false};
+  // a longer spelling of a listed answer ("golden state warriors" for "warriors") counts as the shorter one
+  const short=(e,k,typed)=>{const c=e.keys[0];return k!==c&&c.length<typed.length?{e,letters:c,fixed:true,why:"short"}:{e,letters:typed,fixed:false}};
+  for(const e of cat.list)for(const k of e.keys)if(k===n||n===k+"s"||n===k+"es"||k===n+"s")return short(e,k,n===k+"s"||n===k+"es"?k:n);
   const words=raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
   if(words.length>4)return null;
   for(let len=words.length-1;len>=1;len--)for(let st=0;st+len<=words.length;st++){const ph=norm(words.slice(st,st+len).join(""));if(ph.length<3)continue;
-    for(const e of cat.list)for(const k of e.keys)if(k===ph||ph===k+"s")return{e,letters:k,fixed:true}}
-  if(n.length<5)return null;const tol=n.length>=10?2:1;let best=null,bd=tol+1;
-  for(const e of cat.list)for(const k of e.keys){const d=lev(n,k,tol);if(d<bd){bd=d;best={e,letters:k,fixed:true}}}
-  return best;
+    for(const e of cat.list)for(const k of e.keys)if(k===ph||ph===k+"s")return{e,letters:e.keys[0].length<k.length?e.keys[0]:k,fixed:true,why:"extra"}}
+  // spelling counts: a misspelled answer is never fixed for you (nearMiss below tells the player why it failed)
+  return null;
 }
+// close to a listed answer but too far off to fix on its own: tell the player it's a spelling problem
+function nearMiss(cat,raw){const n=norm(raw);if(n.length<3)return false;const tol=n.length<=4?1:n.length>=9?3:2;
+  for(const e of cat.list)for(const k of e.keys)if(Math.abs(k.length-n.length)<=tol&&lev(n,k,tol)<=tol)return true;return false}
 
 // ===================== AI JUDGE (fallback when an answer isn't on the list) =====================
 const sampleP=(window.claude&&typeof claude.use==="function")?claude.use("sample").catch(()=>null):Promise.resolve(null);
@@ -473,17 +583,19 @@ async function aiJudge(cat,raw){
   const prompt=`You are the answer judge for a fast word game.
 Category: "${cat.q}"
 Player typed: "${raw.slice(0,60)}"
-Decide whether this is a real, correct answer to the category. Allow misspellings and typos.
-If it is valid, give the canonical answer: fix the spelling, and strip extra descriptive words down to the base answer (for example "smoked gouda" becomes "gouda", "big red apple" becomes "apple"), unless the full phrase is itself a distinct standard name (for example "pepper jack" or "blue cheese").
+Decide whether this is a real, correct answer to the category. Spelling counts: if the word is not spelled correctly, reject it with reason "misspelled" (standard alternate spellings, like British ones, are fine).
+If it is valid, give the canonical answer: strip extra descriptive words down to the base answer (for example "smoked gouda" becomes "gouda", "big red apple" becomes "apple"), unless the full phrase is itself a distinct standard name (for example "pepper jack" or "blue cheese").
 Be strict. Accept only if a knowledgeable person would agree it is a real, specific member of the category.
 Reject jokes, invented or made-up names, gibberish, vague or generic words (like "thing", "stuff", or the category name itself), and anything outside the category. If unsure, reject.
-Reply with only JSON: {"valid": true or false, "answer": "canonical answer, or empty"}`;
+If you reject it, give the main reason: "misspelled" (a real answer spelled too badly to read), "wrong_category" (real, but not in this category), "not_real" (made up or gibberish), "too_vague" (too generic), or "breaks_rule" (breaks a rule in the category, like naming a city when it says no city).
+Reply with only JSON: {"valid": true or false, "answer": "canonical answer, or empty", "reason": "one of the reasons above, or empty"}`;
   let v=null;
   try{v=await Promise.race([s.json(prompt,{modelTier:"quick"}),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),9000))])}
   catch(e){if(e&&(e.code==="not_granted"||e.code==="rate_limited"))judgeOff=e.code==="not_granted";return null}
   let out=null;
+  if(v&&v.valid===false){const r=String(v.reason||"");out={rej:["misspelled","wrong_category","not_real","too_vague","breaks_rule"].includes(r)?r:"wrong_category"}}
   if(v&&v.valid===true&&typeof v.answer==="string"){const a=v.answer.trim().slice(0,40),n=norm(a);
-    if(n.length>=2){const known=match(cat,a);out=known&&!known.fixed?{e:known.e,letters:n,fixed:true,ai:true}:{e:{show:a.toLowerCase(),keys:[n]},letters:n,fixed:true,ai:true}}}
+    if(n.length>=2){const known=match(cat,a);out=known?{...known,fixed:known.fixed||norm(raw)!==n,ai:true,why:known.why||"ai"}:{e:{show:a.toLowerCase(),keys:[n]},letters:n,fixed:norm(raw)!==n,ai:true,why:"ai"}}}
   judged.set(key,out);return out;
 }
 
@@ -492,15 +604,18 @@ const MODES={
   normal:{label:"DAILY · NORMAL",daily:true,rounds:7,get esc(){return dailyTarget("normal")},time:20,rate:()=>7},
   hard:{label:"DAILY · HARD",daily:true,rounds:7,get esc(){return dailyTarget("hard")},time:15,rate:()=>10},
   endless:{label:"ENDLESS",endless:true,time:15,rate:()=>0},
-  unlimited:{label:"UNLIMITED",free:1,time:20,rate:r=>5+Math.min(r,10)},
   battle:{label:"BATTLE",time:20,rate:r=>4+r},
   live:{label:"ONLINE",time:20,rate:r=>4+r},
   tutorial:{label:"TUTORIAL",tut:true,rounds:3,time:60,rate:()=>3}
 };
 const BASE=4;
+// bot skill: how often they blank, how deep into the answer list they reach, and how much they favor long answers
+const BOTLV=[{n:"EASY",fail:.3,k:.5,lp:-1},{n:"MEDIUM",fail:1,k:1,lp:0},{n:"HARD",fail:.04,k:2.2,lp:1.6},{n:"ALL-STAR",fail:.01,k:4,lp:3.2}];
 const BOTS=[{name:"Magma Mike",k:3,fail:.1},{name:"Ash",k:6,fail:.08},{name:"Pumice Pam",k:10,fail:.06},{name:"Cinder",k:4,fail:.1},{name:"Basalt Bob",k:14,fail:.07}];
 const PCOL=["#ffb03b","#5ad1c4","#e26bd0","#8fd14f","#6fa8ff","#ff7a7a"];
-const WCOL=["#f6a93b","#e8604c","#4fb3a9","#8a6fd1","#5b9be0","#e57fb0","#9cc45a","#f2c94c"];
+const WCOL0=["#f6a93b","#e8604c","#4fb3a9","#8a6fd1","#5b9be0","#e57fb0","#9cc45a","#f2c94c"],WCOLCB=["#e69f00","#56b4e9","#f0e442","#0072b2","#d55e00","#cc79a7","#009e73","#ffffff"];
+const WCOL=[...WCOL0];let CB=false;
+function setCB(v){CB=!!v;WCOL.splice(0,WCOL.length,...(CB?WCOLCB:WCOL0));document.documentElement.classList.toggle("cb",CB)}
 
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dayNum(){const d=new Date(),a=new Date(2026,11,10);return Math.max(1,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-a)/864e5)+1)}
@@ -521,7 +636,7 @@ function dailyTarget(mode){const k=mode+todayStr();if(TGT[k])return TGT[k];
 // ===================== STATE =====================
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let G=null,opp=3,timerId=null,sel="normal";
+let G=null,opp=3,timerId=null,sel="normal",botLv=store.get("we-botlv")??1;
 function mkPlayer(name,color,bot){return{name,color,bot,tiles:[],words:0,alive:true,pick:null,locked:false,diedAt:0,vis:BASE,dy:BASE,label:null,longest:null,blink:Math.random()*4,ch:"blobby",hat:""}}
 function top(p){return BASE+p.tiles.length}
 const you=()=>G.players.find(p=>p.me);
@@ -541,7 +656,7 @@ function start(mode){
   if(mode==="battle"){const bs=BOTS.slice(0,opp).map((b,i)=>{const q=mkPlayer(b.name,PCOL[i+1],b);q.ch=CHARS.filter(c=>c.id!==me.ch)[i%7].id;return q});players=bs.slice();players.splice(Math.floor(players.length/2),0,me)}
   if(mode==="live")players=netPlayers(me);
   G={net:mode==="live"?1:0,mode,cfg,seq,players,round:0,lava:0,lavaShow:-3,phase:"intro",scene:"outside",time:0,history:[],unlocked:false,pend:[],debris:[],fx:[],cat:null,rim:rimOf(cfg),heat:0,escaped:0,big:0,pops:[]};
-  $("menu").hidden=$("over").hidden=$("pay").hidden=true;
+  $("menu").hidden=$("over").hidden=true;
   $("mode").textContent=cfg.label+(cfg.daily?" #"+dayNum():"");
   $("prompt").textContent=$("rate").textContent=$("timer").textContent="";say("");$("bar").style.transform="scaleX(0)";
   $("ans").value="";lockAns(true);$("send").disabled=true;
@@ -551,7 +666,7 @@ function start(mode){
 }
 function landIn(now){
   const g=G,me=you();document.body.classList.remove("menu");resize();
-  if(G.cfg.daily||G.cfg.endless){$("bnK").textContent=G.cfg.daily?"TODAY'S TARGET":"ENDLESS";$("bnV").textContent=G.cfg.daily?G.cfg.esc+" LETTERS":"OUTRUN IT";$("bnS").textContent=G.cfg.daily?`Stack ${G.cfg.esc} letters in 7 rounds to escape.`:"The lava never stops. How long can you last?";$("banner").hidden=false;setTimeout(()=>{if(G===g)$("banner").hidden=true},RM?1500:2300)}
+  if(G.cfg.daily||G.cfg.endless){$("bnK").textContent=G.cfg.daily?"TODAY'S TARGET":"ENDLESS";$("bnV").textContent=G.cfg.daily?G.cfg.esc+" LETTERS":HEAT[G.diff||2].n;$("bnS").textContent=G.cfg.daily?`Stack ${G.cfg.esc} letters in 7 rounds to escape.`:"The lava never stops. How long can you last?";$("banner").hidden=false;setTimeout(()=>{if(G===g)$("banner").hidden=true},RM?1500:2300)}
   G.scene="inside";G.zoom=null;SFX.whoosh(1.6);
   const from=G.rim-Math.ceil(LH/calcBS()*.55)-3;G.fadeIn=RM?0:now;cam.lo=from-(LH*.5)/calcBS();
   G.players.forEach((p,i)=>p.drop={t0:now+(p===me?0:220+i*110),dur:RM?1:p===me?1500:1300,from});
@@ -565,7 +680,6 @@ function hudRate(){
 }
 function nextRound(){
   const cfg=G.cfg;
-  if(cfg.free&&G.round>=cfg.free&&!G.unlocked){G.phase="paywall";$("pay").hidden=false;$("unlock").focus();return}
   G.round++;
   G.cat=G.seq[(G.round-1)%G.seq.length];
   G.players.forEach(p=>{p.pick=null;p.locked=false;p.label=null;if(p.bot&&p.alive)p.botAt=cfg.time-(3+Math.random()*(cfg.time-6))});
@@ -597,8 +711,9 @@ function tick(){
 }
 
 function botPick(p){
-  p.locked=true;if(Math.random()<p.bot.fail)return;
-  const L=G.cat.list,ws=L.map((e,i)=>Math.exp(-i/p.bot.k));let r=Math.random()*ws.reduce((a,b)=>a+b,0);
+  const lv=BOTLV[botLv]||BOTLV[1];
+  p.locked=true;p.pickT=G.time;if(Math.random()<(lv.n==="MEDIUM"?p.bot.fail:lv.fail))return;
+  const L=G.cat.list,ws=L.map((e,i)=>Math.exp(-i/(p.bot.k*lv.k))*Math.pow(e.keys[0].length,lv.lp));let r=Math.random()*ws.reduce((a,b)=>a+b,0);
   for(let i=0;i<L.length;i++){r-=ws[i];if(r<=0){const e=L[i];p.pick={e,letters:e.keys[Math.random()<.7?0:e.keys.length-1]};break}}
 }
 
@@ -616,14 +731,15 @@ async function submit(auto){
   const me=you();if(!G||G.phase!=="answer"||me.locked||!me.alive||me.checking)return;
   const raw=$("ans").value.trim();if(!raw)return;
   let m=match(G.cat,raw);
+  if(!m&&nearMiss(G.cat,raw))m={rej:"misspelled"};
   if(!m){
     me.checking=true;lockAns(true);$("send").disabled=true;say("Checking with the judge…");
     const g=G;m=await aiJudge(G.cat,raw);me.checking=false;
     if(G!==g||G.phase!=="answer"||me.locked)return;
-    if(!m){crumble();SFX.wrong();buzz(40);if(G.cfg.tut)tutWrong();if(G.time>0){lockAns(false);$("send").disabled=false;$("ans").focus();shake();say(`<b>${esc(raw)}</b> doesn't count. Try another!`)}return}
   }
-  me.pick=m;me.locked=true;lockAns(true);$("send").disabled=true;
-  const fix=m.fixed?` (${m.ai?"judge":""}${m.ai?" read it":"read"} as <b>${esc(m.e.show)}</b>)`:"";
+  if(!m||m.rej){G.wrong=(G.wrong||0)+1;crumble();SFX.wrong();buzz(40);if(G.cfg.tut)tutWrong();if(G.time>0){lockAns(false);$("send").disabled=false;$("ans").focus();shake();say(`<b>${esc(raw)}</b> ${whyNot(m&&m.rej)}`)}return}
+  me.pick=m;me.pickT=G.time;me.locked=true;lockAns(true);$("send").disabled=true;
+  const S=`<b>${esc(m.e.show)}</b>`,fix=!m.fixed?"":m.why==="spell"?` (spelling fixed: ${S})`:m.why==="short"?` (counted as ${S}: only the shorter name counts)`:m.why==="extra"?` (counted as ${S}: extra words don't count)`:` (the judge read it as ${S})`;
   if(G.net)netPick(m);
   if(G.cfg.tut)tutPicked(m);
   if(G.mode==="battle"||G.mode==="live"){G.pend=m.letters.toUpperCase().split("").map((ch,i)=>({ch,t0:G.pend[i]?.t0||0,lock:true}));say(`Locked in${fix}. Waiting on the others…`);return}
@@ -639,7 +755,7 @@ async function submit(auto){
   hudRate();G.time=0;if(G.cfg.endless){clearInterval(timerId);G.phase="reveal";setTimeout(()=>{if(G.phase==="reveal"&&you().alive){G.phase="answer";nextRound()}},450);timerId=setInterval(endTick,100)}
 }
 // ENDLESS: one run. The lava never stops rising and keeps speeding up; every answer is a new prompt.
-const endSpeed=()=>.35+(G.el||0)*.011;
+const endSpeed=()=>{const h=HEAT[G.diff||2];return h.v+(G.el||0)*h.a};
 function endTick(){const me=you();if(!G.cfg.endless||G.phase==="over"||G.phase==="lose"||G.phase==="intro")return;
   G.el=(G.el||0)+.1;G.lava+=.1*endSpeed();if(Math.floor(G.el*10)%5===0)hudRate();
   if(G.phase==="answer"){const tc=Math.ceil(G.time);$("timer").textContent=tc;$("timer").classList.toggle("low",G.time<5);$("bar").style.transform=`scaleX(${G.time/G.cfg.time})`;if(tc!==G.lastTick&&tc<=3&&tc>0)SFX.tick();G.lastTick=tc}
@@ -648,24 +764,25 @@ function endTick(){const me=you();if(!G.cfg.endless||G.phase==="over"||G.phase==
     crumble();me.locked=true;G.history.push({q:G.cat.q,a:"",n:0});say("Too slow! Next prompt…");G.phase="reveal";setTimeout(()=>{if(G.phase==="reveal"&&you().alive){G.phase="answer";nextRound()}},450)}}
 
 function resolveBattle(){
-  G.phase="reveal";lockAns(true);$("send").disabled=true;
+  G.phase="reveal";G.splitFX=G.splitFX||[];lockAns(true);$("send").disabled=true;
   const me=you();if(me.alive&&!me.pick&&!G.history.some(h=>h.r===G.round))G.history.push({q:G.cat.q,a:"",n:0,r:G.round});
   G.pend=[];
-  const groups={};G.players.forEach(p=>{if(p.alive&&p.pick)(groups[p.pick.e.show]=groups[p.pick.e.show]||[]).push(p)});
+  const groups={};G.players.forEach(p=>{if(p.alive&&p.pick)(groups[p.pick.letters]=groups[p.pick.letters]||[]).push(p)});
   const now=performance.now();let k=0;
   G.players.forEach(p=>{
     if(!p.alive)return;
     if(!p.pick){p.label={t:"no answer",n:0};return}
-    const g=groups[p.pick.e.show],word=p.pick.letters.toUpperCase(),L=word.length,c=g.length,idx=g.indexOf(p);
+    const g=groups[p.pick.letters].slice().sort((a,b)=>(b.pickT||0)-(a.pickT||0)),word=p.pick.letters.toUpperCase(),L=word.length,c=g.length,idx=g.indexOf(p);
     let st=0;for(let i=0;i<idx;i++)st+=Math.floor(L/c)+(i<L%c?1:0);
     const len=Math.floor(L/c)+(idx<L%c?1:0),piece=word.slice(st,st+len),w=p.words++;
-    hop(p,piece.split(""),w,now+k*140,{split:c>1});k++;if(p.me&&len>=10)G.big+=50;
+    if(c>1&&idx===0)G.splitFX.push({word,t0:now,ps:g.map(q=>G.players.indexOf(q)),names:g.map(q=>q.me?"YOU":q.name)});
+    hop(p,piece.split(""),w,now+(c>1?1700:0)+k*140,{split:c>1});k++;if(p.me&&len>=10)G.big+=50;
     p.label={t:c>1?`${p.pick.e.show} ÷${c}`:p.pick.e.show,n:len,split:c>1};
     if(p.me){G.history.push({q:G.cat.q,a:p.pick.e.show+(c>1?` (split ${c} ways)`:""),n:len,r:G.round});if(!p.longest||len>p.longest.n)p.longest={a:p.pick.e.show,n:len}}
   });
   const sp=me.alive&&me.label?.split;
   say(me.alive?(sp?`Copycats! Your word got split: <b>+${me.label.n}</b>.`:me.label.n?`<b>+${me.label.n}</b>, all yours.`:"No blocks this round."):"Spectating…");
-  setTimeout(raise,2600);
+  setTimeout(raise,G.splitFX.some(f=>f.t0===now)?3600:2600);
 }
 
 function raise(){
@@ -679,6 +796,7 @@ function settle(){
   const before=G.players.filter(p=>p.alive);
   before.forEach(p=>{if(top(p)<=G.lava){p.alive=false;p.diedAt=G.round;p.fall=performance.now();burst(p);SFX.sizzle()}});
   const me=you(),alive=G.players.filter(p=>p.alive),died=before.filter(p=>!p.alive);
+  if(me.alive&&!G.cfg.tut&&top(me)-G.lava<1)G.nm=1;
   if(G.mode!=="battle"&&G.mode!=="live"){
     if(!me.alive)return lose();
     if((G.cfg.daily||G.cfg.tut)&&G.round>=G.cfg.rounds)return setTimeout(()=>finish(true),600);
@@ -715,7 +833,7 @@ function finish(won){
   G.phase="over";clearInterval(timerId);const me=you(),cfg=G.cfg,blocks=me.tiles.length;
   const survived=me.alive?G.round:me.diedAt-1,esc=G.escaped;
   const bonus=esc?100+50*Math.max(0,cfg.rounds-esc):0;
-  const score=blocks*10+bonus+G.big+(G.mode==="unlimited"?survived*25:0)+(cfg.endless?Math.floor(G.el||0)*5:0);
+  let score=blocks*10+bonus+G.big+(cfg.endless?Math.floor(G.el||0)*5:0);if(cfg.endless)score=Math.round(score*HEAT[G.diff||2].x);
   let T,S;
   if(G.mode==="battle"||G.mode==="live"){
     const order=G.players.slice().sort((a,b)=>(b.alive-a.alive)||((b.diedAt||99)-(a.diedAt||99))||(top(b)-top(a)));
@@ -724,15 +842,15 @@ function finish(won){
     $("s3").textContent="#"+place;$("s3l").textContent="place";
   }else{
     T=esc?"ESCAPED!":won?"SURVIVED":"COOKED";if(cfg.endless)T="CAUGHT!";
-    S=esc?`Out in ${esc} round${esc===1?"":"s"}: +${bonus} escape bonus.`:cfg.daily?(won?`You lasted all ${cfg.rounds} rounds, ${cfg.esc-blocks} blocks short of the top.`:`The lava got you in round ${me.diedAt}.`):cfg.endless?`You outran the lava for ${Math.floor(G.el||0)} seconds and stacked ${blocks} blocks.`:`You lasted ${survived} round${survived===1?"":"s"}.`;
+    S=esc?`Out in ${esc} round${esc===1?"":"s"}: +${bonus} escape bonus.`:cfg.daily?(won?`You lasted all ${cfg.rounds} rounds, ${cfg.esc-blocks} blocks short of the top.`:`The lava got you in round ${me.diedAt}.`):cfg.endless?`${HEAT[G.diff||2].n}: you outran the lava for ${Math.floor(G.el||0)} seconds and stacked ${blocks} blocks.`:`You lasted ${survived} round${survived===1?"":"s"}.`;
     $("s3").textContent=me.longest?me.longest.n:0;$("s3l").textContent="longest";
   }
   $("oT").textContent=T;$("oS").textContent=S;
   $("s1").textContent=cfg.daily?(esc||survived)+"/"+cfg.rounds:cfg.endless?Math.floor(G.el||0)+"s":survived;$("s1l").textContent=cfg.endless?"time":"rounds";$("s2").textContent=blocks;
-  $("log").innerHTML=G.history.map(h=>`<li><span>${esc_(h.q)}</span><b>${h.a?esc_(h.a)+" · "+h.n:"—"}</b></li>`).join("");
+  $("log").innerHTML=G.history.map(h=>{const ex=examples(h.q,h.a);return`<li><span>${esc_(h.q)}</span><b>${h.a?esc_(h.a)+" · "+h.n:"—"}</b>${ex?`<small>${ex}</small>`:""}</li>`}).join("");
   let share="";
   if(cfg.daily){
-    const rate=cfg.rate(),sq=G.history.map(h=>h.n>=rate+3?"🟩":h.n>=rate?"🟨":h.n?"🟧":"🟥").join("");
+    const rate=cfg.rate(),sq=G.history.map(h=>h.n>=rate+3?(CB?"🟦":"🟩"):h.n>=rate?"🟨":h.n?"🟧":(CB?"⬛":"🟥")).join("");
     share=`Eruptle #${dayNum()} · ${G.mode==="hard"?"Hard":"Normal"}\n${esc?`🌋 Escaped in ${esc}`:won?"🧗 Survived":"🔥 Cooked"} · ${score} pts\n${sq}`;
     if(!G.practice)store.set(dKey(G.mode),{T,S,survived:esc||survived,blocks,longest:me.longest,history:G.history,share,score});
   }
@@ -740,8 +858,8 @@ function finish(won){
   G.share=share;G.card={T,mode:G.mode,label:cfg.label+(cfg.daily?" #"+dayNum():""),score:G.mode==="battle"||G.mode==="live"?blocks*10+G.big:score,sub:S,hist:G.history.map(h=>h.n),ch:me.ch,hat:me.hat,won,blocks};$("share").hidden=false;
   $("oNote").textContent=cfg.daily?(G.practice?"Practice run: this one doesn't count.":"New prompts tomorrow."):"";
   $("again").textContent=cfg.daily?"PRACTICE":"PLAY AGAIN";
-  const key=G.mode==="unlimited"||G.mode==="endless"?G.mode:todayStr()+"|"+G.mode;
-  const fresh=recordGame({mode:G.mode,score:G.mode==="battle"||G.mode==="live"?blocks*10+G.big:score,blocks,escaped:!!esc,escRound:esc,cooked:!me.alive,battleWin:(G.mode==="battle"||G.mode==="live")&&won,practice:!!G.practice,longest:me.longest?me.longest.n:0});
+  const key=G.mode==="endless"?G.mode:todayStr()+"|"+G.mode;
+  const fresh=recordGame({mode:G.mode,score:G.mode==="battle"||G.mode==="live"?blocks*10+G.big:score,blocks,escaped:!!esc,escRound:esc,cooked:!me.alive,battleWin:(G.mode==="battle"||G.mode==="live")&&won,practice:!!G.practice,longest:me.longest?me.longest.n:0,nearMiss:G.nm?1:0,clean:!!(esc&&cfg.daily&&!G.wrong),exact:!!(esc&&cfg.daily&&blocks===cfg.esc),molten:cfg.endless&&G.diff===5?Math.floor(G.el||0):0});
   if(G.mode==="battle"||G.mode==="live"){$("rank").hidden=true;if(!G.practice)saveScore(null,0)}else showRank(G.mode,score,key,!G.practice);
   const t=tierOf(PROF.xp);$("oXp").innerHTML=G.practice?"":`+${G.mode==="battle"||G.mode==="live"?blocks*10+G.big:score} XP · <span style="color:${t.c}">${t.n}</span>`+(G.big?` · big words +${G.big}`:"");
   if(fresh.length){$("unl").hidden=false;$("unlT").textContent="UNLOCKED: "+fresh.map(i=>i.name).join(", ");const it=fresh[0],isC=CHARS.includes(it);paint($("unlC"),isC?it.id:PROF.char,isC?"":it.id,false,2);setTimeout(()=>SFX.unlock(),900)}else $("unl").hidden=true;
@@ -762,7 +880,7 @@ function showSaved(mode,s){
 // ===================== RANKING =====================
 // Real scores are shared through the page's database when it's available; until enough players
 // have finished, the chart uses a sample curve for that mode.
-const DIST={normal:{m:400,s:130},hard:{m:470,s:160},unlimited:{m:320,s:160},endless:{m:450,s:200}};
+const DIST={normal:{m:400,s:130},hard:{m:470,s:160},endless:{m:450,s:200}};
 let DB=null,UID=null;
 const dbReady=(async()=>{try{if(!window.claude||typeof claude.use!=="function")return;const [db,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!u)return;UID=await u.id();if(UID){DB=db;USR=u}}catch(e){}})();
 const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
@@ -797,7 +915,7 @@ async function showRank(mode,score,key,save){
   const n=real.length,mean=real.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(real.reduce((a,b)=>a+(b-mean)**2,0)/n)||50,h=Math.max(15,1.06*sd*n**-.2);
   rankArgs={f:x=>real.reduce((a,v)=>a+Math.exp(-((x-v)**2)/(2*h*h)),0),xmax:Math.max(...real,score)*1.1,score};
   const above=real.filter(v=>v>score).length;
-  $("rPct").innerHTML=beat((n-above-1)/Math.max(1,n-1)*100)+`<br>OF ${n} PLAYERS`;$("rNote").textContent=G?.mode==="unlimited"?"Best scores from everyone who has played.":"Everyone who has played this one today.";drawRank();
+  $("rPct").innerHTML=beat((n-above-1)/Math.max(1,n-1)*100)+`<br>OF ${n} PLAYERS`;$("rNote").textContent=G?.mode==="endless"?"Best scores from everyone who has played.":"Everyone who has played this one today.";drawRank();
 }
 function drawRank(){
   const svg=$("rChart");if(!rankArgs||!svg.clientWidth)return;const{f,xmax,score}=rankArgs,w=svg.clientWidth,h=svg.clientHeight,pb=24,pt=12,N=Math.max(24,Math.round(w/8)),st=w/N;
@@ -813,6 +931,9 @@ function drawRank(){
 }
 const rro=new ResizeObserver(drawRank);rro.observe($("rChart"));
 
+// every rejection says why, so the player knows what to try next
+function whyNot(r){const rule=(G.cat.q.match(/\(([^)]+)\)/)||[])[1];
+  return r==="misspelled"?"looks misspelled. Check the spelling and try again!":r==="wrong_category"?"doesn't fit this category. Try another!":r==="not_real"?"isn't a real answer. Try another!":r==="too_vague"?"is too general. Be more specific!":r==="breaks_rule"?`breaks the rule${rule?` (${esc(rule)})`:""}. Try another!`:"isn't on our list for this one. Try another!"}
 // ===================== UI WIRING =====================
 // on touch screens the box goes read-only instead of disabled, so the keyboard stays up between rounds
 const TOUCH=matchMedia("(pointer:coarse)").matches;
@@ -831,28 +952,40 @@ function updJump(){const s=store.get(dKey(sel));$("jT").textContent=s?"SEE TODAY
 function pickMode(m){sel=m==="hard"?"hard":"normal";store.set("we-diff",sel);const h=sel==="hard";$("hardT").setAttribute("aria-pressed",h);$("bDiff").setAttribute("aria-pressed",h);$("bDiff").textContent=h?"HARD":"NORMAL";refreshMenu()}
 $("hardT").onclick=$("bDiff").onclick=()=>{SFX.click();pickMode(sel==="hard"?"normal":"hard")};
 $("jump").onclick=()=>{SFX.click();const s=store.get(dKey(sel));if(s)showSaved(sel,s);else if(!store.get("we-tut")&&!PROF.games)start("tutorial");else start(sel)};
-$("bUnl").onclick=()=>{SFX.click();start("unlimited")};
-$("bEnd").onclick=()=>{SFX.click();start("endless")};
+// ENDLESS difficulty: hotter starts faster, speeds up faster, and multiplies the score
+const HEAT=[null,{n:"CHILL",v:.25,a:.008,x:1},{n:"WARM",v:.35,a:.011,x:1.25},{n:"HOT",v:.5,a:.014,x:1.5},{n:"SCORCHING",v:.65,a:.017,x:1.75},{n:"MOLTEN",v:.85,a:.02,x:2}];
+function edShow(){const d=+$("edR").value,h=HEAT[d];$("edName").textContent=h.n;$("edInfo").textContent=`Lava starts at ${h.v.toFixed(2)} blocks a second. Score ×${h.x}.`}
+$("edR").addEventListener("input",()=>{edShow();SFX.type(+$("edR").value*3)});
+$("bEnd").onclick=()=>{SFX.click();$("edR").value=store.get("we-endd")||2;edShow();ovOpen("endOv",()=>$("edGo").focus())};
+$("edBack").onclick=()=>ovClose("endOv","bEnd");
+$("edGo").onclick=()=>{SFX.click();const d=+$("edR").value;store.set("we-endd",d);$("endOv").hidden=true;start("endless");G.diff=d};
 const ovOpen=(id,f)=>{$("menu").hidden=true;$(id).hidden=false;f&&f()},ovClose=(id,back)=>{SFX.click();$(id).hidden=true;$("menu").hidden=false;refreshMenu();$(back).focus()};
 $("bMulti").onclick=()=>{SFX.click();openMulti()};
 $("mpBack").onclick=()=>{if(MM.on)mmStop();netLeave();ovClose("mpOv","bMulti")};
 $("mpGo").onclick=()=>{SFX.click();$("mpOv").hidden=true;start("battle")};
 $("bSet").onclick=()=>{SFX.click();ovOpen("setOv",()=>$("setDone").focus())};
 $("setDone").onclick=()=>ovClose("setOv","bSet");
-document.querySelectorAll(".opp button").forEach(b=>b.onclick=()=>{opp=+b.dataset.o;document.querySelectorAll(".opp button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+function botLabel(){document.querySelectorAll("#botRow button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.l===botLv))}
+document.querySelectorAll("#botRow button").forEach(b=>b.onclick=()=>{SFX.click();botLv=+b.dataset.l;store.set("we-botlv",botLv);botLabel()});botLabel();
+document.querySelectorAll("#oppRow button").forEach(b=>b.onclick=()=>{opp=+b.dataset.o;document.querySelectorAll("#oppRow button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("again").onclick=()=>{const m=G.mode;if(m==="live"){$("over").hidden=true;home();return openMulti("live")}const prac=!!MODES[m].daily;start(m);G.practice=prac};
-function home(){clearInterval(timerId);$("banner").hidden=true;coach(null);$("ans").blur();if(NET.room&&G?.mode==="live")netEnd(false);rankReq++;if(G)G.phase="idle";$("over").hidden=$("pay").hidden=true;$("menu").hidden=false;lockAns(true);$("send").disabled=true;$("prompt").textContent="";$("timer").textContent="";$("rate").textContent="";$("mode").textContent="ERUPTLE";say("");document.body.classList.add("menu");resize();refreshMenu();demo();$("jump").focus()}
-$("home").onclick=home;$("payHome").onclick=home;
+function home(){clearInterval(timerId);$("banner").hidden=true;coach(null);$("ans").blur();if(NET.room&&G?.mode==="live")netEnd(false);rankReq++;if(G)G.phase="idle";$("over").hidden=true;$("menu").hidden=false;lockAns(true);$("send").disabled=true;$("prompt").textContent="";$("timer").textContent="";$("rate").textContent="";$("mode").textContent="ERUPTLE";say("");document.body.classList.add("menu");resize();refreshMenu();demo();$("jump").focus()}
+$("home").onclick=home;
 $("quit").onclick=()=>{if(G&&G.phase!=="over"&&G.phase!=="idle"&&G.mode&&G.round)G.practice=true;home()};
-$("unlock").onclick=()=>{G.unlocked=true;$("pay").hidden=true;nextRound()};
 $("share").onclick=()=>{SFX.click();openShare()};
+
+// after a game: the longest answer on the list for each prompt, plus a few common ones you didn't use
+function examples(q,mine){const c=CATS.find(x=>x.q===q);if(!c)return"";const me=norm(mine||"");
+  const long=c.list.reduce((a,e)=>e.keys[0].length>a.keys[0].length?e:a,c.list[0]);
+  const com=c.list.filter(e=>e!==long&&!e.keys.includes(me)).slice(0,3).map(e=>esc_(e.show));
+  return`Longest: <b class="lg">${esc_(long.show)} · ${long.keys[0].length}</b>`+(com.length?` · Also: ${com.join(", ")}`:"")}
 
 // ===================== RENDER (pixel art) =====================
 // Everything is drawn into a small canvas (1 pixel = PX css px) and scaled up with no smoothing.
 // Text that must stay readable (names, labels) is queued with txt() and drawn crisp on top.
 const cv=$("cv"),mx=cv.getContext("2d"),lo=document.createElement("canvas"),cx=lo.getContext("2d");
-let W=0,H=0,DPR=1,PX=3,LW=1,LH=1,shk=0,last=performance.now();const TQ=[];
-function resize(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);PX=Math.max(2,Math.round(H/190));LW=Math.ceil(W/PX);LH=Math.ceil(H/PX);lo.width=LW;lo.height=LH;cx.imageSmoothingEnabled=false}
+let LOWP=!!store.get("we-lowp"),W=0,H=0,DPR=1,PX=3,LW=1,LH=1,shk=0,last=performance.now();const TQ=[],SQ=[];
+function resize(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;DPR=LOWP?1:Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);PX=Math.max(2,Math.round(H/190));LW=Math.ceil(W/PX);LH=Math.ceil(H/PX);lo.width=LW;lo.height=LH;cx.imageSmoothingEnabled=false}
 const ro=new ResizeObserver(resize);ro.observe(cv);
 const PIX="'Press Start 2P',monospace";
 const cam={lo:-1.2,bs:14};
@@ -863,6 +996,8 @@ function flush(base,zoom){
   if(base){sx0=shk?Math.round((Math.random()-.5)*shk)*k:0;sy0=shk?Math.round((Math.random()-.5)*shk)*k:0;mx.fillStyle="#12040e";mx.fillRect(0,0,cv.width,cv.height)}
   if(zoom){const sw=LW/zoom.z,sh=LH/zoom.z;mx.drawImage(lo,zoom.fx-zoom.fx/zoom.z,zoom.fy-zoom.fy/zoom.z,sw,sh,sx0,sy0,LW*k,LH*k)}else mx.drawImage(lo,sx0,sy0,LW*k,LH*k);
   mx.setTransform(DPR,0,0,DPR,sx0/DPR,sy0/DPR);mx.lineJoin="round";
+  // characters in the tower are drawn here at full resolution, so their double-detail sprites stay sharp
+  SQ.forEach(q=>{mx.globalAlpha=q.a;mx.drawImage(q.spr,q.x*PX,q.y*PX,q.w*PX,q.h*PX)});mx.globalAlpha=1;SQ.length=0;
   TQ.forEach(t=>{mx.font=t.f;mx.textAlign=t.a;mx.textBaseline=t.b;const X=t.x*PX,Y=t.y*PX;if(t.ol){mx.strokeStyle=t.ol;mx.lineWidth=4;t.mw?mx.strokeText(t.s,X,Y,t.mw*PX):mx.strokeText(t.s,X,Y)}mx.fillStyle=t.c;t.mw?mx.fillText(t.s,X,Y,t.mw*PX):mx.fillText(t.s,X,Y)});
   TQ.length=0;cx.clearRect(0,0,LW,LH);
 }
@@ -900,6 +1035,7 @@ function drawBlob(x,y,p,now,o={}){
   if(p.hop){const u=(now-p.hop.t0)/p.hop.dur;if(u>=0&&u<.3){sx*=.86;sy*=1.16}}
   const w=Math.max(2,Math.round(16*S*sx)),h=Math.max(2,Math.round(26*S*sy));
   if(!o.noShadow)R(x-Math.round(5*S),y,Math.round(10*S),1,"rgba(0,0,0,.4)");
+  if(o.hi){SQ.push({spr,x:x-(16*S*sx)/2,y:y-26*S*sy,w:16*S*sx,h:26*S*sy,a:cx.globalAlpha});return}
   cx.imageSmoothingEnabled=false;cx.drawImage(spr,Math.round(x-w/2),Math.round(y-h),w,h);
 }
 
@@ -934,8 +1070,46 @@ function heat(now,a){const t=Math.floor(now/80)*80,m=Math.min(LW,LH),pulse=.85+.
   const tg=(i,hz,pos,far)=>{const L=Math.round(fl(i));[["#c92a0a",1],["#ff6a1f",.6],["#ffd34a",.28]].forEach(([c,f])=>{const l=Math.round(L*f);if(l<=0)return;if(hz)R(pos,far?LH-l:0,2,l,c);else R(far?LW-l:0,pos,l,2,c)})};
   cx.globalAlpha=Math.min(1,a*1.3);for(let x=0,i=0;x<LW;x+=2,i++)tg(i,true,x,1);for(let y=0,i=50;y<LH;y+=2,i++){tg(i,false,y,0);tg(i+300,false,y,1)}cx.globalAlpha=1}
 
+// ores, fossils and the odd easter egg set into the shaft's back wall (moves with the wall's parallax)
+const ORES=[["#ffd34a","#fff0a8","#c98a1e"],["#b48cff","#e6d4ff","#6a43c0"],["#5ad18a","#c8ffd8","#2a8a52"],["#ff5a6a","#ffd0d6","#a8263a"],["#7fe8ff","#ffffff","#2f8fa0"]];
+function wallArt(rimY,bs,now){G.eggs=[];const SL=44,off=cam.lo*bs*.5,base=Math.max(8,Math.round(LW*.07)),k0=Math.floor(off/SL)-1,k1=k0+Math.ceil(LH/SL)+2,tw=Math.floor(now/160);
+  const F=(x,y,w,h,c)=>{if(y+h>Math.max(0,rimY))R(x,y,w,h,c)};
+  for(let k=Math.max(2,k0);k<=k1;k++){const r=hsh(k,501),y=Math.round(LH-(k*SL+hsh(k,502)*22-off)),x=Math.round(base+6+hsh(k,503)*(LW-2*base-30));if(y<rimY+4||y>LH+10)continue;
+    if(r<.42){const O=ORES[k>40?4:k>25?(hsh(k,504)<.5?3:1):hsh(k,504)<.6?0:2];for(let i=0;i<5+(hsh(k,505)*5|0);i++){const ox=x+Math.round((hsh(k,510+i)-.5)*12),oy=y+Math.round((hsh(k,530+i)-.5)*8);F(ox,oy,2,2,O[2]);F(ox,oy,1,1,O[0]);if((tw+i*3+k)%17===0)F(ox,oy-1,1,1,O[1])}}
+    else if(r<.52){// ammonite
+      for(let a=0;a<26;a++){const t=a/26*Math.PI*3.2,rr=1+a*.17,px=x+Math.round(Math.cos(t)*rr),py=y+Math.round(Math.sin(t)*rr*.85);F(px,py,1,1,a%3?"#b9a48c":"#7a6656")}}
+    else if(r<.60){// fish skeleton
+      F(x,y,12,1,"#b9a48c");for(let i=1;i<10;i+=2){F(x+i,y-2,1,2,"#9a8674");F(x+i,y+1,1,2,"#9a8674")}F(x+12,y-2,3,5,"#b9a48c");F(x+13,y-1,1,1,"#3a2030");F(x-3,y-2,1,2,"#b9a48c");F(x-2,y-1,2,1,"#b9a48c");F(x-3,y+1,1,2,"#b9a48c")}
+    else if(r<.67){// dinosaur bone
+      F(x,y,10,2,"#c9b49a");F(x-2,y-1,3,4,"#c9b49a");F(x+9,y-1,3,4,"#c9b49a");F(x,y+1,10,1,"#9a8674")}
+    else if(r<.73){// trilobite
+      for(let j=0;j<7;j++){const hw=j<2?2+j:j>4?7-j:4;F(x-hw,y+j,hw*2+1,1,j%2?"#8a7666":"#a8927e")}F(x,y,1,7,"#6a5646")}
+    else if(r<.80){// geode
+      for(let yy=-3;yy<=3;yy++){const hw=Math.round(Math.sqrt(9-yy*yy)*1.3);F(x-hw,y+yy,hw*2+1,1,"#4a3a46")}const O=ORES[1+(k%4)];F(x-2,y-1,5,3,O[2]);F(x-1,y-1,3,2,O[0]);if((tw+k)%11===0)F(x,y-1,1,1,"#ffffff")}
+    else if(r<.86){// easter eggs
+      const e=k%6;
+      if(e===0){const open=G.found&&G.found.has(k);F(x,y,9,6,"#2a1008");F(x+1,y+1,7,4,"#8a5228");F(x+1,y+(open?1:2),7,1,"#ffc23d");F(x+4,y+2,1,2,"#ffc23d");if(open){F(x+1,y-3,7,2,"#6a3a18");if((tw+k)%3)F(x+3,y-1,3,1,"#fff0a8")}else G.eggs.push({k,x:x-3,y:y-3,w:15,h:12})}
+      else if(e===1){F(x+1,y,5,4,"#d8ccbc");F(x+2,y+1,1,1,"#1a0a10");F(x+4,y+1,1,1,"#1a0a10");F(x+2,y+3,3,1,"#9a8674");F(x+3,y-3,1,1,"#ff4fa3");F(x+2,y-2,3,1,"#ffc23d");F(x+1,y-1,5,1,"#ff4fa3")}
+      else if(e===2){F(x,y+1,6,3,"#ffd34a");F(x+3,y-1,3,3,"#ffd34a");F(x+6,y,2,1,"#ff7a22");F(x+4,y,1,1,"#1a0a10");F(x+1,y+2,3,1,"#e8b830")}
+      else if(e===3){F(x,y,8,8,"#c98a1e");F(x+1,y+1,6,6,"#ffc23d");F(x+3,y+2,2,1,"#5a3008");F(x+4,y+3,1,1,"#5a3008");F(x+3,y+4,1,1,"#5a3008");F(x+3,y+6,1,1,"#5a3008")}
+      else if(e===4){F(x,y,6,9,"#3a1e12");F(x+1,y+1,4,8,"#7a4428");F(x+4,y+5,1,1,"#ffc23d")}
+      else{F(x,y+2,9,3,"#e8e8f0");F(x+5,y,4,3,"#e8e8f0");F(x,y+4,9,1,"#9a9aac");F(x+1,y+2,1,1,"#ff4fa3");F(x+3,y+2,1,1,"#ff4fa3")}}}}
+// same answer from several players: the word shows up, cracks, and its pieces fly to each of them
+function drawSplits(now,bs,Y){if(!G.splitFX||!G.splitFX.length)return;G.splitFX=G.splitFX.filter(f=>now-f.t0<1900);
+  G.splitFX.forEach((f,fi)=>{const t=(now-f.t0)/1000,L=f.word.length,ts=Math.max(8,Math.min(16,Math.floor((LW-20)/L))),c=f.ps.length,cy0=Math.round(LH*.3)+fi*(ts+16);
+    let st=0;const parts=f.ps.map((pi,j)=>{const len=Math.floor(L/c)+(j<L%c?1:0),o={pi,s:st,len};st+=len;return o});
+    const a=t<.15?t/.15:t>1.6?Math.max(0,(1.9-t)/.3):1;cx.globalAlpha=a;
+    if(t<1.1)txt("SAME ANSWER!",LW/2,cy0-12,{f:`9px ${PIX}`,c:"#ff4fa3"});
+    if(t<1.1)txt(f.names.join(" + "),LW/2,cy0+ts+8,{f:`${W<520?16:18}px 'VT323',monospace`,c:"#fff6ec"});
+    const x0=Math.round(LW/2-L*ts/2);
+    parts.forEach((pt,j)=>{const gap=t<.7?0:Math.min(1,(t-.7)/.25)*6,fly=t<1.0?0:Math.min(1,(t-1.0)/.6),e=fly*fly,
+      tx=colX(pt.pi)-pt.len*ts/2,ty=Y(top(G.players[pt.pi])+2),bx=x0+pt.s*ts+(j-(c-1)/2)*gap,
+      px=Math.round(bx+(tx-bx)*e),py=Math.round(cy0+(ty-cy0)*e),sc=1-e*.45;
+      for(let i=0;i<pt.len;i++){const s2=Math.max(4,Math.round(ts*sc));cx.drawImage(tileSpr(s2,f.word[pt.s+i],WCOL[(fi+j)%WCOL.length],{split:true}),px+Math.round(i*ts*sc),py)}
+      if(t>.7&&t<1.0&&j<c-1){const cxk=Math.round(x0+(pt.s+pt.len)*ts+(j-(c-1)/2)*gap+gap/2);for(let k=0;k<ts;k+=2)R(cxk+(k%4?1:-1),cy0+k,1,2,"#fff0a8")}});
+    cx.globalAlpha=1})}
 function drawInside(now,dt){
-  const n=G.players.length,bs=calcBS(),colW=n===1?LW:Math.min(LW/n,72),me=you();cam.bs=bs;
+  const n=G.players.length,bs=calcBS(),colW=n===1?LW:Math.min(LW/n,72),me=you(),BS=colW>=36?1.5:1;cam.bs=bs;
   if(G.phase==="lose"){G.lv+=dt*32;G.lavaShow=Math.min(G.lava,G.lavaShow+G.lv*dt);if(G.lavaShow>=G.rim&&G.onRim)G.onRim()}
   else G.lavaShow+=(G.lava-G.lavaShow)*Math.min(1,dt*(G.phase==="lava"?1.4:4));
   G.players.forEach(p=>{const tgt=BASE+p.tiles.filter(t=>t.t0<=now).length;p.vis+=(tgt-p.vis)*Math.min(1,dt*10);let d=p.vis;
@@ -949,6 +1123,7 @@ function drawInside(now,dt){
   // sky through the opening, then the shaft's back wall
   if(rimY>0){bands(0,0,LW,Math.max(rimY,1),DAY);CLOUDS.forEach(c=>{const span=LW*1.4,x=((c.x*span-now/1000*c.v*LW)%span+span)%span-LW*.2,y=rimY-LH*.65+c.y*LH;if(y<rimY-6)cloud(x,y,c.w*LW)})}
   if(rimY<LH){const y0=Math.max(0,rimY),oy=((Math.round(cam.lo*bs*.5)%32)+32)%32;cx.save();cx.beginPath();cx.rect(0,y0,LW,LH-y0);cx.clip();for(let y=-32+oy;y<LH;y+=32)for(let x=0;x<LW;x+=32)cx.drawImage(WALL,x,y);cx.restore()}
+  wallArt(rimY,bs,now);
   walls(rimY,bs,now);
   G.players.forEach((p,i)=>{
     const x=colX(i),tw=bs,x0=x-(tw>>1);
@@ -958,14 +1133,14 @@ function drawInside(now,dt){
       cx.drawImage(tileSpr(tw,t.ch,WCOL[t.w%WCOL.length],{split:t.split}),x0,y);
       if(t.flash){const f=Math.max(0,Math.min(1,1-(now-t.flash)/220));if(f>0){cx.globalAlpha=f*.7;R(x0,y,tw,tw,"#fff");cx.globalAlpha=1}}});
     let hy=Y(p.dy);
-    if(!p.alive){const t=(now-p.fall)/900;if(t>=1)return;cx.globalAlpha=1-t;drawBlob(x,hy+Math.round(t*14),p,now);cx.globalAlpha=1}
+    if(!p.alive){const t=(now-p.fall)/900;if(t>=1)return;cx.globalAlpha=1-t;drawBlob(x,hy+Math.round(t*14),p,now,{hi:1,S:BS});cx.globalAlpha=1}
     else{if(!p.drop&&!p.hop&&G.phase!=="intro")hy-=Math.floor(now/420+i)%2;
-      if(p.drop&&now>p.drop.t0){for(let s=0;s<3;s++)R(x-8+s*8,hy-28-((now/30+s*5)%9|0),1,5,"rgba(255,246,236,.5)")}
-      drawBlob(x,hy,p,now,{worried:G.lavaShow>p.vis-4,sx:p.drop&&now>p.drop.t0?.88:1,sy:p.drop&&now>p.drop.t0?1.15:1})}
+      if(p.drop&&now>p.drop.t0){for(let s=0;s<3;s++)R(x-8+s*8,hy-Math.round(28*BS)-((now/30+s*5)%9|0),1,5,"rgba(255,246,236,.5)")}
+      drawBlob(x,hy,p,now,{hi:1,S:BS,worried:G.lavaShow>p.vis-4,sx:p.drop&&now>p.drop.t0?.88:1,sy:p.drop&&now>p.drop.t0?1.15:1})}
     // typed letters float above your head until they're accepted
-    if(p===me&&G.pend.length&&(G.phase==="answer"||G.pend.some(b=>b.lock))){const L=G.pend.length,gs=Math.max(7,Math.min(bs-2,Math.floor((Math.min(colW*1.8,LW)-4)/L))),gy=hy-(p.hat?24:19)-gs-(n>1?9:2),gx=x-Math.round(L*gs/2);
+    if(p===me&&G.pend.length&&(G.phase==="answer"||G.pend.some(b=>b.lock))){const L=G.pend.length,gs=Math.max(7,Math.min(bs-2,Math.floor((Math.min(colW*1.8,LW)-4)/L))),gy=hy-Math.round((p.hat?24:19)*BS)-gs-(n>1?9:2),gx=x-Math.round(L*gs/2);
       G.pend.forEach((b,j)=>{const a=Math.min(1,(now-b.t0)/140);cx.globalAlpha=a;cx.drawImage(tileSpr(gs,b.ch,b.lock?WCOL[p.words%WCOL.length]:"#ffffff",{ghost:!b.lock}),gx+j*gs,gy-Math.round((1-a)*4));cx.globalAlpha=1})}
-    if(n>1||p.label){const ly=hy-(p.hat?25:20);
+    if(n>1||p.label){const ly=hy-Math.round((p.hat?25:20)*BS);
       if(n>1){let nm=p.name+(p.alive?"":" ✕");if(G.phase==="answer"&&p.alive&&!p.me)nm+=p.locked?" ✓":" …";txt(nm,x,ly,{f:`${W<520?17:19}px 'VT323',monospace`,c:p.alive?"#fff6ec":"#9c7a80",mw:colW-2})}
       if(p.label&&(G.phase==="reveal"||G.phase==="lava")){const lt=p.label.n?`${p.label.t} +${p.label.n}`:p.label.t;mx.font=`9px ${PIX}`;const bw=Math.min(colW-2,Math.ceil(mx.measureText(lt).width/PX)+6),by=ly-(n>1?10:2)-6;
         R(x-bw/2-1,by-1,bw+2,11,"#12040e");R(x-bw/2,by,bw,9,p.label.split?"#7d5bd0":p.label.n?"#f6a93b":"#4a3040");txt(lt,x,by+5,{f:`9px ${PIX}`,c:p.label.split||!p.label.n?"#fff":"#2a0802",ol:null,mw:colW-4})}}
@@ -975,11 +1150,14 @@ function drawInside(now,dt){
     if(d.ch)cx.drawImage(tileSpr(bs,d.ch,"#ffffff",{ghost:true}),Math.round(d.wx-bs/2),y-(bs>>1));else R(d.wx,y,d.dust?1:2,d.dust?1:2,d.col);cx.globalAlpha=1});
   flush(true);
   const ly=Y(G.lavaShow);
+  // the music's drums come in when the lava climbs back into view, but only after you've once left it behind
+  if(G.phase!=="intro"){G.lavaVis=ly<LH+2;if(!G.lavaVis)G.lavaGone=true}
   if(ly<LH+4)lava(ly,now);
   else if(G.phase!=="intro"&&G.phase!=="escape"){const d=Math.max(1,Math.round(me.dy-G.lavaShow)),t=`LAVA ${d} BELOW`;R(LW/2-30,LH-13,60,10,"#12040e");R(LW/2-29,LH-12,58,8,"#e8400f");txt(t,LW/2,LH-8,{f:`9px ${PIX}`,ol:null})}
+  drawSplits(now,bs,Y);
   G.heat+=((me.alive&&G.mode&&G.phase!=="intro"?Math.max(0,Math.min(1,(3.5-(me.dy-G.lavaShow))/2)):0)-G.heat)*Math.min(1,dt*2.5);
   if(G.heat>.01)heat(now,G.heat);
-  if(G.heat>.5&&me.alive&&(G.phase==="answer"||G.phase==="lava")&&now-(G.beepT||0)>650){G.beepT=now;SFX.warn(G.beepN=(G.beepN||0)+1)}
+
   if(G.fadeIn){const u=(now-G.fadeIn)/350;if(u<1){cx.globalAlpha=1-u;R(0,0,LW,LH,"#12040e");cx.globalAlpha=1}else G.fadeIn=0}
   flush(false);
 }
@@ -1047,7 +1225,7 @@ function crater(g,now,er){const{X,cy,cw,cry}=g,clip={x:X,y:cy,rx:cw,ry:cry},t=Ma
 function drawOutside(now,dt){
   const sc=G.scene,st=(now-(G.sceneT||0))/1000,er=sc==="erupt",es=sc==="escape",me=you(),S=LH>=150?2:1;
   const pnl=document.querySelector("#menu .panel"),cr=cv.getBoundingClientRect();
-  if(!$("menu").hidden&&pnl){const r=pnl.getBoundingClientRect();if(r.width){G.perch={x:Math.round((r.left-cr.left+r.width*.16)/PX),y:Math.round((r.top-4-cr.top)/PX)};G.ptop=G.perch.y}}
+  if(!$("menu").hidden&&pnl){const r=pnl.getBoundingClientRect();if(r.width){G.perch={x:Math.round((r.left-cr.left+r.width*.84)/PX),y:Math.round((r.top-4-cr.top)/PX)};G.ptop=G.perch.y}}
   let cyT=Math.round(LH*.42);if(G.ptop&&sc!=="erupt"&&sc!=="escape")cyT=Math.max(Math.round(LH*.27),Math.min(cyT,G.ptop-22));
   if(!VOL||VOL.k!==LW+"x"+LH+"x"+cyT)buildVolcano(cyT);const g=VOL.g,{X,gy,cy,cw,cry,ory}=g;
   bands(0,0,LW,gy+4,er?DAYR:DAY);
@@ -1095,6 +1273,9 @@ function drawOutside(now,dt){
 }
 
 function frame(now){
+  // low power mode: about 30 frames a second, no screen shake
+  if(LOWP&&now-last<30){requestAnimationFrame(frame);return}
+  if(LOWP)shk=0;
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(LW>1&&G){
     if(G.scene!=="inside"){drawOutside(now,dt);flush(true,G.zoom);if(G.scene==="dive"&&now-G.sceneT>1480)landIn(now)}
@@ -1116,7 +1297,10 @@ const CHARS=[
   {id:"frosty",name:"FROSTY",col:"#9fdcff",m:(x,y)=>x>=2&&x<=13&&y>=4&&y<=14&&!((x===2||x===13)&&(y===4||y===14)),ey:7,my:11,need:{t:"Reach 12,000 XP and escape Hard 5 times",f:s=>s.xp>=12000&&s.hardEscapes>=5}},
   {id:"mochi",name:"MOCHI",col:"#ff9ad5",m:(x,y)=>((Math.abs(x-7.5)/6.6)**2.4+(Math.abs(y-9.5)/5.1)**2.4<=1)||(y>=2&&y<=5&&((x>=2&&x-2<=y-2)||(x<=13&&13-x<=y-2))),ey:8,my:12,blush:1,need:{t:"Reach 25,000 XP and win 10 multiplayer games",f:s=>s.xp>=25000&&s.battleWins>=10}},
   {id:"bolt",name:"BOLT",col:"#c4c8d8",m:(x,y)=>x>=2&&x<=13&&y>=4&&y<=14&&!((x===2||x===13)&&y===4),ey:7,my:12,eyeW:"#2f8fa0",eyeK:"#7ff0ff",need:{t:"Reach 50,000 XP and score 1,000+ in one game",f:s=>s.xp>=50000&&Math.max(0,...Object.values(s.best))>=1000}},
-  {id:"ghosty",name:"GHOSTY",col:"#d9c2ff",m:(x,y)=>y<8?sq(x-7.5)+sq(y-8)<=sq(6.6):x>=1&&x<=14&&y<=(((x>>1)%2)?13:14),ey:7,my:11,eyeW:"#2a1440",eyeK:"#2a1440",blush:1,need:{t:"Reach 100,000 XP and get cooked 100 times",f:s=>s.xp>=100000&&s.cooks>=100}}
+  {id:"ghosty",name:"GHOSTY",col:"#d9c2ff",m:(x,y)=>y<8?sq(x-7.5)+sq(y-8)<=sq(6.6):x>=1&&x<=14&&y<=(((x>>1)%2)?13:14),ey:7,my:11,eyeW:"#2a1440",eyeK:"#2a1440",blush:1,need:{t:"Reach 100,000 XP and get cooked 100 times",f:s=>s.xp>=100000&&s.cooks>=100}},
+  {id:"magmo",name:"MAGMO",secret:1,col:"#4a3236",m:(x,y)=>{const dx=Math.abs(x-7.5),dy=Math.abs(y-9.5);return dx<=6.8&&dy<=5.6&&dx+dy*.8<=10.4},ey:7,my:12,eyeW:"#ffd34a",eyeK:"#ff5a1f",need:{t:"Survive a round with the lava right under your feet",f:s=>(s.nearMiss||0)>=1}},
+  {id:"bones",name:"BONES",secret:1,col:"#e8e0d0",m:(x,y)=>y<=11?sq(x-7.5)+sq((y-8)*1.1)<=sq(6.4):x>=4&&x<=11&&y<=14,ey:7,my:12,eyeW:"#1a0a10",eyeK:"#1a0a10",need:{t:"Find 3 buried treasure chests in the volcano walls",f:s=>(s.treasure||0)>=3}},
+  {id:"goldie",name:"GOLDIE",secret:1,col:"#ffcf3a",m:(x,y)=>(Math.abs(x-7.5)/6.7)**2.6+(Math.abs(y-9.2)/5.7)**2.6<=1,ey:7,my:11,blush:1,need:{t:"Escape a daily on exactly the target number of letters",f:s=>(s.exactEscape||0)>=1}}
 ];
 const WEAR=[
   {id:"",name:"NOTHING"},
@@ -1127,46 +1311,65 @@ const WEAR=[
   {id:"hard",name:"HARD HAT",rows:["..yyyyyy..",".yhyyyyyy.","yyyyyyyyyy","dddddddddddd"],need:{t:"Reach 16,000 XP and stack 5,000 blocks",f:s=>s.xp>=16000&&s.blocks>=5000}},
   {id:"top",name:"TOP HAT",rows:[".kkkkk.",".kkkkk.",".kGkkk.",".rrrrr.","kkkkkkkkk"],need:{t:"Reach 32,000 XP and escape in 4 rounds or fewer",f:s=>s.xp>=32000&&s.fastEscape<=4}},
   {id:"crown",name:"CROWN",rows:["y.y.y","yyryy","yyyyy"],need:{t:"Reach 64,000 XP and win 25 multiplayer games",f:s=>s.xp>=64000&&s.battleWins>=25}},
-  {id:"wizard",name:"WIZARD HAT",rows:["....v....","...vv....","..vvyv...","..vvvv...",".vyvvvv..","vvvvvvvvv"],need:{t:"Reach 128,000 XP",f:s=>s.xp>=128000}}
+  {id:"wizard",name:"WIZARD HAT",rows:["....v....","...vv....","..vvyv...","..vvvv...",".vyvvvv..","vvvvvvvvv"],need:{t:"Reach 128,000 XP",f:s=>s.xp>=128000}},
+  {id:"halo",name:"HALO",secret:1,rows:[".hhhhhhh.","h.......h",".hhhhhhh.","........."],need:{t:"Escape a daily without a single wrong answer",f:s=>(s.cleanEscape||0)>=1}},
+  {id:"flame",name:"FLAME CROWN",secret:1,rows:["r...s...r","rs.srs.sr","srsyryrsr","yyyyyyyyy"],need:{t:"Last 90 seconds in Endless on MOLTEN",f:s=>(s.molten||0)>=90}},
+  {id:"prop",name:"PROPELLER CAP",secret:1,rows:["BBB.k.rrr","....k....","..yyBBB..",".yyyBBBB.","yyyyBBBBBk"],need:{t:"Flip your character 50 times on the main screen",f:s=>(s.flips||0)>=50}}
 ];
-const PAL={k:"#1a0a10",w:"#ffffff",y:"#ffc23d",d:"#c98a1e",h:"#fff0a8",p:"#ff4fa3",r:"#e8403a",G:"#5e5e70",g:"#9a9aac",v:"#7d5bd0",n:"#2f9e3f",N:"#1f6e2b",s:"#ffd34a",m:"#ff7fb8",V:"#26304a"};
-const EYEF={idle:["www","wkk","wkk"],blink:["...","...","kkk"],worried:["wkk","wkk","www"],happy:[".k.","k.k","..."],dead:["k.k",".k.","k.k"]};
-const MOUTH={idle:["k..k",".kk."],blink:["k..k",".kk."],happy:["kkkk",".pp."],worried:[".kk.",".kk."],dead:["....","kkkk"]};
+const PAL={B:"#4f8fe0",k:"#1a0a10",w:"#ffffff",y:"#ffc23d",d:"#c98a1e",h:"#fff0a8",p:"#ff4fa3",r:"#e8403a",G:"#5e5e70",g:"#9a9aac",v:"#7d5bd0",n:"#2f9e3f",N:"#1f6e2b",s:"#ffd34a",m:"#ff7fb8",V:"#26304a"};
+// Sprites are drawn at double resolution: a 32x32 body on a 32x52 canvas (hats fit above).
+// Callers still draw them at 16x26 "units", so they're the same size on screen with twice the detail.
+const EYE2={idle:[".www.","wwwkw","wwkkw","wwkkw",".www."],blink:[".....",".....","kkkkk",".k.k.","....."],worried:[".www.","wwwww","wwwww","wwkkw",".wkk."],happy:[".....",".kkk.","kk.kk","k...k","....."],dead:["k...k",".k.k.","..k..",".k.k.","k...k"]};
+const MOUTH2={idle:["k....k",".kkkk."],blink:["k....k",".kkkk."],happy:["kkkkkk","kppppk",".kppk."],worried:["..kk..",".k..k.","..kk.."],dead:["......","kkkkkk"]};
 const CSP=new Map();
 function charSpr(id,face,hat,dead){
   const key=[id,face,hat,dead?1:0].join("|");let cv0=CSP.get(key);if(cv0)return cv0;
-  const C=CHARS.find(c=>c.id===id)||CHARS[0],OY=10,g=Array.from({length:26},()=>Array(16).fill(null));
-  const m=(x,y)=>x>=0&&x<16&&y>=0&&y<16&&C.m(x,y),set=(x,y,c)=>{if(x>=0&&x<16&&y+OY>=0&&y+OY<26)g[y+OY][x]=c};
-  const base=dead?"#4a3a3a":C.col,hi=shade(base,65),sh=shade(base,-60);
-  for(let y=0;y<16;y++)for(let x=0;x<16;x++){if(!m(x,y))continue;let c=base;
-    if((!m(x,y-1)||!m(x-1,y))&&x+y<17)c=hi;else if(!m(x,y+1)||!m(x+1,y)||(y>=12&&x>=10))c=sh;set(x,y,c)}
-  for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(!m(x,y)&&(m(x+1,y)||m(x-1,y)||m(x,y+1)||m(x,y-1)))set(x,y,PAL.k);
+  const C=CHARS.find(c=>c.id===id)||CHARS[0],WD=32,HT=52,OY=20,g=Array.from({length:HT},()=>Array(WD).fill(null));
+  const M=(X,Y)=>X>=0&&X<WD&&Y>=0&&Y<32&&C.m(X/2-.25,Y/2-.25),set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<WD&&y+OY>=0&&y+OY<HT)g[y+OY][x]=c};
+  const set2=(x,y,c)=>{set(2*x,2*y,c);set(2*x+1,2*y,c);set(2*x,2*y+1,c);set(2*x+1,2*y+1,c)};
+  const base=dead?"#4a3a3a":C.col,hi=shade(base,55),hi2=shade(base,105),sh=shade(base,-45),sh2=shade(base,-85);
+  for(let Y=0;Y<32;Y++)for(let X=0;X<WD;X++){if(!M(X,Y))continue;let c=base;
+    const top=!M(X,Y-1)||!M(X-1,Y),top2=!M(X,Y-2)||!M(X-2,Y),bot=!M(X,Y+1)||!M(X+1,Y),bot2=!M(X,Y+2)||!M(X+2,Y);
+    if(top&&X+Y<36)c=hi;else if(top2&&X+Y<30)c=shade(base,28);else if(bot)c=sh2;else if(bot2||(Y>=25&&X>=20))c=sh;
+    set(X,Y,c)}
+  // gloss
+  if(!dead)for(let Y=0;Y<32;Y++)for(let X=0;X<WD;X++)if(M(X,Y)&&sq((X-10)/3.2)+sq((Y-(OY0(C)))/1.8)<=1)set(X,Y,hi2);
+  for(let Y=-1;Y<33;Y++)for(let X=-1;X<=WD;X++)if(!M(X,Y)&&(M(X+1,Y)||M(X-1,Y)||M(X,Y+1)||M(X,Y-1)))set(X,Y,PAL.k);
   const P=k=>k==="b"?base:PAL[k]||k;
   if(!dead){
-    if(C.id==="pebble")[[5,12],[10,5],[11,12],[3,9],[12,9]].forEach(([x,y])=>set(x,y,shade(base,-35)));
-    if(C.id==="sprout"){[[8,5],[8,4]].forEach(([x,y])=>set(x,y,PAL.N));[[9,3],[10,3],[10,2],[11,2],[6,4],[5,4],[5,3]].forEach(([x,y])=>set(x,y,PAL.n))}
-    if(C.id==="ember"){for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(m(x,y)&&sq(x-7.5)+sq(y-11.5)<=6)set(x,y,PAL.s);set(7,2,PAL.h);set(8,2,PAL.h)}
-    if(C.id==="frosty")[[4,5],[5,5],[4,6],[11,12]].forEach(([x,y])=>set(x,y,PAL.w));
-    if(C.id==="mochi"){set(3,4,PAL.p);set(12,4,PAL.p)}
-    if(C.id==="bolt"){[[7,3],[7,2]].forEach(([x,y])=>set(x,y,PAL.G));[[6,1],[7,1],[8,1]].forEach(([x,y])=>set(x,y,PAL.r));for(let y=6;y<=10;y++)for(let x=3;x<=12;x++)set(x,y,PAL.V);set(2,9,PAL.G);set(13,9,PAL.G)}
+    if(C.id==="pebble"){[[10,24],[20,10],[22,24],[6,18],[24,18],[14,8]].forEach(([x,y])=>{set(x,y,sh);set(x+1,y,sh);set(x,y-1,hi)})}
+    if(C.id==="sprout"){for(let y=6;y<=11;y++)set(16,y,PAL.N);[[17,6],[18,5],[19,5],[20,4],[21,4],[22,3],[18,6],[19,6],[20,5],[21,5]].forEach(([x,y])=>set(x,y,PAL.n));[[15,8],[14,7],[13,7],[12,6],[11,6],[13,8],[12,7]].forEach(([x,y])=>set(x,y,PAL.n));set(21,4,"#b8ff7a");set(12,6,"#b8ff7a")}
+    if(C.id==="ember"){for(let Y=0;Y<32;Y++)for(let X=0;X<WD;X++)if(M(X,Y)&&sq((X-15.5)/5)+sq((Y-23)/4.5)<=1)set(X,Y,sq((X-15.5)/3)+sq((Y-23.5)/2.6)<=1?PAL.h:PAL.s);set(15,4,PAL.h);set(16,4,PAL.h);set(15,5,PAL.s)}
+    if(C.id==="frosty"){[[8,10],[9,10],[8,11],[10,11],[9,12],[22,24],[23,24],[22,25]].forEach(([x,y])=>set(x,y,PAL.w));for(let x=6;x<26;x+=3)set(x,29,shade(base,40))}
+    if(C.id==="mochi"){[[6,8],[7,8],[6,9],[25,8],[24,8],[25,9]].forEach(([x,y])=>set(x,y,PAL.p))}
+    if(C.id==="bolt"){for(let y=3;y<=7;y++)set(15,y,PAL.G);set2(7,1,PAL.r);set(14,2,PAL.r);set(17,2,PAL.r);for(let y=12;y<=21;y++)for(let x=6;x<=25;x++)set(x,y,PAL.V);for(let x=6;x<=25;x++)set(x,12,"#3a4868");set(4,18,PAL.G);set(5,18,PAL.G);set(26,18,PAL.G);set(27,18,PAL.G)}
+    if(C.id==="magmo"){const cr=[[8,14],[9,15],[10,15],[11,16],[20,12],[21,13],[21,14],[22,15],[13,24],[14,25],[15,25],[16,26],[24,22],[25,23],[6,22],[7,23]];cr.forEach(([x,y],i)=>set(x,y,i%3?"#ff7a22":"#ffd34a"))}
+    if(C.id==="bones"){for(let x=10;x<=21;x+=2)set(x,27,PAL.k);set(15,22,PAL.k);set(16,22,PAL.k);set(15,23,"#9a8674");set(16,23,"#9a8674")}
+    if(C.id==="goldie"){[[7,9],[25,13],[22,26]].forEach(([x,y])=>{set(x,y,PAL.w);set(x-1,y,"#fff0a8");set(x+1,y,"#fff0a8");set(x,y-1,"#fff0a8");set(x,y+1,"#fff0a8")})}
   }
-  const f=dead?"dead":face,E=EYEF[f]||EYEF.idle,eW=C.eyeW||PAL.w,eK=C.eyeK||PAL.k;
-  [4,9].forEach(ex=>E.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(ex+i,C.ey+j,c==="w"?eW:eK)})));
-  (MOUTH[f]||MOUTH.idle).forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(6+i,C.my+j,P(c))}));
-  if(C.blush&&!dead&&(f==="idle"||f==="happy"||f==="blink")){set(3,C.my-1,PAL.m);set(12,C.my-1,PAL.m)}
-  if(hat&&!dead){let hy=0;while(hy<15&&!m(7,hy)&&!m(8,hy))hy++;const W=WEAR.find(w=>w.id===hat);
-    if(W&&W.rows){const rows=W.rows,n=rows.length;rows.forEach((row,j)=>{const x0=Math.round(7.5-(row.length-1)/2);[...row].forEach((c,i)=>{if(c!==".")set(x0+i,hy-(n-1)+j,P(c))})})}
-    if(hat==="shades"){for(let x=3;x<=12;x++)set(x,C.ey,PAL.k);for(let x=3;x<=6;x++)set(x,C.ey+1,PAL.k);for(let x=9;x<=12;x++)set(x,C.ey+1,PAL.k);set(4,C.ey,PAL.w);set(10,C.ey,PAL.w)}
-    if(hat==="phones"){for(let x=3;x<=12;x++)set(x,hy-1,PAL.g);set(2,hy,PAL.g);set(13,hy,PAL.g);for(let y=C.ey;y<=C.ey+3;y++){set(0,y,PAL.p);set(1,y,PAL.p);set(14,y,PAL.p);set(15,y,PAL.p)}}
-    if(hat==="bow")["rr.rr","rrkrr","rr.rr"].forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(8+i,hy-2+j,P(c))}))}
-  cv0=document.createElement("canvas");cv0.width=16;cv0.height=26;const c2=cv0.getContext("2d");
+  const f=dead?"dead":face,E=EYE2[f]||EYE2.idle,eW=C.eyeW||PAL.w,eK=C.eyeK||PAL.k,ey=C.ey*2-1;
+  [7,19].forEach(ex=>E.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(ex+i,ey+j,c==="w"?eW:eK)})));
+  if(f==="worried"&&!dead){["...kk","kk..."].forEach((row,n)=>[...row].forEach((c,i)=>{if(c!==".")set([7,19][n]+i,ey-2+(n?i>2?1:0:i<2?1:0),PAL.k)}))}
+  (MOUTH2[f]||MOUTH2.idle).forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(13+i,C.my*2+j,P(c))}));
+  if(C.blush&&!dead&&(f==="idle"||f==="happy"||f==="blink")){for(const bx of [5,24]){set(bx,C.my*2-2,PAL.m);set(bx+1,C.my*2-2,PAL.m);set(bx+2,C.my*2-2,PAL.m);set(bx,C.my*2-1,PAL.m);set(bx+1,C.my*2-1,PAL.m)}}
+  if(hat&&!dead){let hy=0;while(hy<30&&!M(15,hy)&&!M(16,hy))hy++;const W=WEAR.find(w=>w.id===hat);
+    if(W&&W.rows){const rows=W.rows,n=rows.length,L=[];rows.forEach((row,j)=>{const x0=Math.round(15.5-row.length);[...row].forEach((c,i)=>{if(c!=="."){const col=P(c);for(const[dx,dy]of[[0,0],[1,0],[0,1],[1,1]])L.push([x0+2*i+dx,hy-2*n+2*j+dy-(hat==="halo"?3:0),col])}})});
+      const has=new Set(L.map(([x,y])=>x+","+y));L.forEach(([x,y])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(!has.has((x+dx)+","+(y+dy))&&(dy!==1||hat==="halo"))set(x+dx,y+dy,PAL.k)}));
+      L.forEach(([x,y,col])=>{const tl=!has.has((x-1)+","+y)||!has.has(x+","+(y-1)),br=!has.has((x+1)+","+y)||!has.has(x+","+(y+1));set(x,y,tl?shade(col,45):br?shade(col,-45):col)})}
+    const ey2=ey;
+    if(hat==="shades"){for(let x=5;x<=26;x++){set(x,ey2,PAL.k);set(x,ey2+1,PAL.k)}for(const x0 of [6,18]){for(let y=ey2+2;y<=ey2+4;y++)for(let x=x0;x<x0+8;x++)set(x,y,y===ey2+4&&(x===x0||x===x0+7)?null:PAL.k);set(x0+1,ey2+2,PAL.w);set(x0+2,ey2+2,PAL.w);set(x0+1,ey2+3,"#6a6a80")}}
+    if(hat==="phones"){for(let x=6;x<=25;x++){set(x,hy-3,PAL.k);set(x,hy-2,PAL.g)}for(let y=hy-2;y<=hy;y++){set(4,y,PAL.g);set(27,y,PAL.g)}for(let y=ey2;y<=ey2+6;y++)for(const x of [0,1,2,3,28,29,30,31])set(x,y,x===0||x===31||y===ey2||y===ey2+6?PAL.k:x===1||x===30?"#ff8ac0":PAL.p)}
+    if(hat==="bow"){["rrr...rrr","rrrr.rrrr","rrrrkrrrr","rrrr.rrrr","rrr...rrr"].forEach((row,j)=>[...row].forEach((c,i)=>{if(c!==".")set(17+i,hy-4+j,i===0||i===8||j===0&&c==="r"&&(i<3||i>5)?"#a8263a":P(c))}))}
+  }
+  cv0=document.createElement("canvas");cv0.width=WD;cv0.height=HT;const c2=cv0.getContext("2d");
   g.forEach((row,y)=>row.forEach((c,x)=>{if(c){c2.fillStyle=c;c2.fillRect(x,y,1,1)}}));CSP.set(key,cv0);return cv0;
 }
+const OY0=C=>Math.max(4,C.ey*2-5);
 
 // ===================== PROFILE, UNLOCKS, TIERS =====================
 const TIERS=[{n:"PEBBLE",x:0,c:"#9c929e"},{n:"BASALT",x:1000,c:"#6c78b8"},{n:"OBSIDIAN",x:3000,c:"#7d5bd0"},{n:"EMBER",x:6000,c:"#ff7a22"},{n:"MAGMA",x:12000,c:"#ff4f3a"},{n:"INFERNO",x:25000,c:"#ffc23d"}];
 const tierOf=xp=>TIERS.reduce((t,T)=>xp>=T.x?T:t,TIERS[0]);
-function loadProf(){const d={games:0,escapes:0,cooks:0,blocks:0,xp:0,battleWins:0,streak:0,lastDaily:"",longest:0,fastEscape:99,hardEscapes:0,dailies:0,best:{},char:"blobby",hat:"",seen:[]};
+function loadProf(){const d={games:0,escapes:0,cooks:0,blocks:0,xp:0,battleWins:0,streak:0,lastDaily:"",longest:0,fastEscape:99,hardEscapes:0,dailies:0,best:{},char:"blobby",hat:"",seen:[],nearMiss:0,treasure:0,exactEscape:0,cleanEscape:0,molten:0,flips:0};
   const s=store.get("we-prof");const p=s?{...d,...s,best:{...(s.best||{})}}:d;if(!p.seen.length)p.seen=unlockedIds(p);return p}
 // unlocks double in cost each step; anything a player already earned under the old, easier rules stays theirs
 const isUnlocked=(item,s=PROF)=>!item.need||item.need.f(s)||(s.seen||[]).includes("c:"+item.id);
@@ -1179,6 +1382,7 @@ function recordGame(r){
   const P=PROF;P.games++;P.blocks+=r.blocks;if(r.cooked)P.cooks++;P.longest=Math.max(P.longest,r.longest||0);
   if(r.escaped){P.escapes++;P.fastEscape=Math.min(P.fastEscape,r.escRound);if(r.mode==="hard")P.hardEscapes++}
   if(r.battleWin)P.battleWins++;
+  if(!r.practice){if(r.nearMiss)P.nearMiss=(P.nearMiss||0)+1;if(r.exact)P.exactEscape=(P.exactEscape||0)+1;if(r.clean)P.cleanEscape=(P.cleanEscape||0)+1;P.molten=Math.max(P.molten||0,r.molten||0)}
   if(!r.practice){P.xp+=r.score;P.best[r.mode]=Math.max(P.best[r.mode]||0,r.score);
     if(MODES[r.mode].daily){P.dailies++;const t=todayStr(),y=new Date();y.setDate(y.getDate()-1);if(P.lastDaily!==t){P.streak=P.lastDaily===dstr(y)?P.streak+1:1;P.lastDaily=t}}}
   const fresh=[...CHARS,...WEAR].filter(i=>i.need&&isUnlocked(i)&&!P.seen.includes("c:"+i.id));P.seen.push(...fresh.map(i=>"c:"+i.id));saveProf();return fresh;
@@ -1213,16 +1417,16 @@ function paint(canvas,id,hat,locked,scale){const c=canvas.getContext("2d");c.ima
 let pickC=null,pickW=null;
 function openCloset(){pickC=PROF.char;pickW=PROF.hat;buildCloset();$("menu").hidden=true;$("closet").hidden=false;$("closetDone").focus()}
 function buildCloset(){
-  const mk=(list,cur,kind)=>list.map((it,i)=>{const lk=!isUnlocked(it);return`<button class="pick pf" type="button" data-k="${kind}" data-i="${i}" aria-pressed="${it.id===cur}" aria-label="${esc_(it.name)}${lk?" (locked)":""}"><canvas width="48" height="78"></canvas><span>${lk?"LOCKED":esc_(it.name)}</span></button>`}).join("");
+  const mk=(list,cur,kind)=>list.map((it,i)=>{const lk=!isUnlocked(it);return`<button class="pick pf" type="button" data-k="${kind}" data-i="${i}" aria-pressed="${it.id===cur}" aria-label="${lk&&it.secret?"Secret item":esc_(it.name)}${lk?" (locked)":""}"><canvas width="64" height="104"></canvas><span>${lk?(it.secret?"???":"LOCKED"):esc_(it.name)}</span></button>`}).join("");
   $("gChars").innerHTML=mk(CHARS,pickC,"c");$("gWear").innerHTML=mk(WEAR,pickW,"w");
   document.querySelectorAll("#closet .pick").forEach(b=>{const it=(b.dataset.k==="c"?CHARS:WEAR)[+b.dataset.i],lk=!isUnlocked(it);
-    paint(b.querySelector("canvas"),b.dataset.k==="c"?it.id:pickC,b.dataset.k==="w"?it.id:(isUnlocked(WEAR.find(w=>w.id===pickW)||WEAR[0])?pickW:""),lk,3);
+    paint(b.querySelector("canvas"),b.dataset.k==="c"?it.id:pickC,b.dataset.k==="w"?it.id:(isUnlocked(WEAR.find(w=>w.id===pickW)||WEAR[0])?pickW:""),lk,4);
     b.onclick=()=>{SFX.click();if(lk){showPv(it,true);return}if(b.dataset.k==="c")pickC=it.id;else pickW=it.id;PROF.char=pickC;PROF.hat=pickW;saveProf();buildCloset()}});
   showPv(null,false);
 }
 function showPv(it,locked){const c=CHARS.find(x=>x.id===pickC)||CHARS[0],w=WEAR.find(x=>x.id===pickW)||WEAR[0];paint($("pv"),pickC,pickW,false,4);
   $("pvName").textContent=c.name+(w.id?" + "+w.name:"");
-  $("pvNeed").textContent=locked&&it?`${it.name}: ${it.need.t}.`:`${[...CHARS,...WEAR].filter(i=>isUnlocked(i)).length-1} of ${CHARS.length+WEAR.length-1} unlocked. Tap a locked one to see how to get it.`}
+  $("pvNeed").textContent=locked&&it?(it.secret?"??? A secret. Keep playing and exploring to find out how to get it.":`${it.name}: ${it.need.t}.`):`${[...CHARS,...WEAR].filter(i=>isUnlocked(i)).length-1} of ${CHARS.length+WEAR.length-1} unlocked. Tap a locked one to see how to get it.`}
 $("bChars").onclick=()=>{SFX.click();openCloset()};
 $("closetDone").onclick=()=>{SFX.click();$("closet").hidden=true;$("menu").hidden=false;demo();refreshMenu();$("bChars").focus()};
 
@@ -1237,7 +1441,7 @@ function tierCard(){const t=tierOf(PROF.xp),i=TIERS.indexOf(t),nx=TIERS[i+1];
 async function loadBoardTab(tab){
   boardTab=tab;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.b===tab));
   $("board").innerHTML=`<li class="empty">Loading…</li>`;$("bNote").textContent="";
-  const key=tab==="xp"?null:tab==="unlimited"?"unlimited":todayStr()+"|"+tab;
+  const key=tab==="xp"?null:tab==="endless"?"endless":todayStr()+"|"+tab;
   await wait(dbReady,6000);
   if(!DB){$("board").innerHTML=`<li class="empty">Online leaderboards aren't available here yet.</li>`;return}
   let docs=null;try{const qs=await wait(DB.collection("scores").get(),8000);docs=qs?qs.docs.map(s=>({id:s.id||s.ref?.id,d:s.data()})):null}catch(e){}
@@ -1250,10 +1454,11 @@ async function loadBoardTab(tab){
   const meI=rows.findIndex(r=>r.id===UID),show=rows.slice(0,10);if(meI>=10)show.push(rows[meI]);
   $("board").innerHTML=show.map(r=>{const i=rows.indexOf(r),t=tierOf(r.xp);return`<li class="${r.id===UID?"me":""}"><span class="rk">${i+1}</span><canvas width="24" height="39" data-ch="${esc_(r.ch||"blobby")}" data-hat="${esc_(r.hat||"")}"></canvas><span class="nm"><b>${esc_(r.nick||(names[r.id]&&names[r.id].name)||(r.id===UID?"You":"Player"))}</b><small style="color:${t.c}">${t.n}</small></span><b class="sc">${r.v}</b></li>`}).join("");
   document.querySelectorAll("#board canvas").forEach(c=>paint(c,CHARS.some(x=>x.id===c.dataset.ch)?c.dataset.ch:"blobby",WEAR.some(x=>x.id===c.dataset.hat)?c.dataset.hat:"",false,1.5));
-  $("bNote").textContent=`${rows.length} player${rows.length===1?"":"s"} ${key&&tab!=="unlimited"?"today":"so far"}.`+(DBRO?" Your own scores can't be posted from this account: ask the game's owner for Contributor access.":"");
+  $("bNote").textContent=`${rows.length} player${rows.length===1?"":"s"} ${key&&tab!=="endless"?"today":"so far"}.`+(DBRO?" Your own scores can't be posted from this account: ask the game's owner for Contributor access.":"");
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{SFX.click();loadBoardTab(b.dataset.b)});
-$("bRanks").onclick=()=>{SFX.click();openRanks()};
+$("bRanks").onclick=()=>{SFX.click();$("menu").hidden=true;$("soonOv").hidden=false;$("soonDone").focus()};
+$("soonDone").onclick=()=>{SFX.click();$("soonOv").hidden=true;$("menu").hidden=false;$("bRanks").focus()};
 $("ranksClose").onclick=()=>{SFX.click();$("ranks").hidden=true;$("menu").hidden=false;$("bRanks").focus()};
 
 // ===================== ACHIEVEMENTS =====================
@@ -1269,17 +1474,17 @@ const ACH=[
   {n:"INFERNO",t:"Reach INFERNO tier",v:s=>s.xp,g:25000}];
 function openAch(){const s={...PROF,streak:Math.max(PROF.streak,0)};
   const unl=[...CHARS,...WEAR].filter(i=>i.need),rows=[];
-  unl.forEach(it=>{const d=isUnlocked(it),isC=CHARS.includes(it);rows.push({d,html:`<canvas width="16" height="26" data-c="${isC?it.id:PROF.char}" data-w="${isC?"":it.id}" data-l="${d?0:1}"></canvas><div><b>${esc_(isC?"CHARACTER: ":"WEAR: ")}${esc_(it.name)}</b><span>${esc_(it.need.t)}</span></div>`})});
+  unl.forEach(it=>{const d=isUnlocked(it),isC=CHARS.includes(it);rows.push({d,html:`<canvas width="32" height="52" data-c="${isC?it.id:PROF.char}" data-w="${isC?"":it.id}" data-l="${d?0:1}"></canvas><div><b>${esc_(isC?"CHARACTER: ":"WEAR: ")}${!d&&it.secret?"???":esc_(it.name)}</b><span>${!d&&it.secret?"Secret. Nobody knows how to get this one yet.":esc_(it.need.t)}</span></div>`})});
   ACH.forEach(a=>{const v=Math.min(a.g,a.v(s)||0),d=v>=a.g;rows.push({d,html:`<i class="ic" style="width:32px;text-align:center;font-size:30px">${d?"★":"☆"}</i><div style="flex:1"><b>${a.n}</b><span>${a.t} · ${v.toLocaleString()}/${a.g.toLocaleString()}</span><div class="pb"><i style="width:${Math.round(v/a.g*100)}%"></i></div></div>`})});
   $("achList").innerHTML=rows.sort((a,b)=>b.d-a.d).map(r=>`<li class="${r.d?"done":""}">${r.html}</li>`).join("");
   $("achSub").textContent=`${rows.filter(r=>r.d).length} of ${rows.length} done`;
-  document.querySelectorAll("#achList canvas").forEach(c=>paint(c,c.dataset.c,c.dataset.w,c.dataset.l==="1",1));
+  document.querySelectorAll("#achList canvas").forEach(c=>paint(c,c.dataset.c,c.dataset.w,c.dataset.l==="1",2));
   $("menu").hidden=true;$("achOv").hidden=false;$("achDone").focus()}
 $("bAch").onclick=()=>{SFX.click();openAch()};
 $("achDone").onclick=()=>{SFX.click();$("achOv").hidden=true;$("menu").hidden=false;$("bAch").focus()};
 // tap the character on the main screen to make it flip
 $("menu").addEventListener("pointerdown",e=>{if(e.target.closest("button,summary,a")||!G||G.scene!=="outside"||!G.perch)return;const r=cv.getBoundingClientRect(),S=LH>=150?2:1,px=(e.clientX-r.left)/PX,py=(e.clientY-r.top)/PX;
-  if(Math.abs(px-G.perch.x)<=10*S&&py<=G.perch.y+2&&py>=G.perch.y-28*S-(G.flipT?20*S:0)){const now=performance.now();if(!G.flipT||now-G.flipT>650){G.flipT=now;G.flipDir=(G.flipDir||1)*-1;SFX.jump()}}});
+  if(Math.abs(px-G.perch.x)<=10*S&&py<=G.perch.y+2&&py>=G.perch.y-28*S-(G.flipT?20*S:0)){const now=performance.now();if(!G.flipT||now-G.flipT>650){G.flipT=now;G.flipDir=(G.flipDir||1)*-1;SFX.jump();PROF.flips=(PROF.flips||0)+1;if(PROF.flips===50){const f=[...CHARS,...WEAR].filter(i=>i.need&&isUnlocked(i)&&!PROF.seen.includes("c:"+i.id));PROF.seen.push(...f.map(i=>"c:"+i.id));if(f.length)SFX.unlock()}saveProf()}}});
 
 document.querySelector("#nickRow .btn").onclick=()=>{SFX.click();setNick(document.querySelector("#nickRow .nickIn").value);if(PROF.nick){$("nickRow").hidden=true;loadBoardTab(boardTab)}};
 
@@ -1347,22 +1552,37 @@ $("coachSkip").onclick=()=>{SFX.click();coach(null);store.set("we-tut",1);clearI
 $("bTut").onclick=()=>{SFX.click();$("setOv").hidden=true;start("tutorial")};
 
 // ===================== MUSIC =====================
-// A chiptune loop that speeds up and adds layers as the lava gets close. Off when sound is off.
-const MUS=(()=>{let on=store.get("we-music")!==false,next=0,step=0,bus=null;
-  const mf=m=>440*Math.pow(2,(m-69)/12);
-  function note(a,f,t,d,type,v){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.02)}
-  const ROOT=[45,41,43,40],Q=[[0,3,7,12],[0,4,7,12],[0,4,7,12],[0,3,7,10]];
-  function danger(){if(!G||G.scene!=="inside"||!["intro","answer","reveal","lava"].includes(G.phase))return -1;const me=you();if(!me||!me.alive)return .2;const d=top(me)-G.lavaShow;return Math.max(0,Math.min(1,(9-d)/7))}
-  setInterval(()=>{const dz=danger();if(!on||!SFX.on||dz<0){next=0;return}const a=SFX.ctx();if(!a)return;
-    if(!bus){bus=a.createGain();bus.gain.value=.45;bus.connect(SFX.out())}
-    const bpm=104+dz*76,sd=60/bpm/2;if(next<a.currentTime)next=a.currentTime+.05;
-    while(next<a.currentTime+.2){const bar=(step>>3)%4,i=step&7,r=ROOT[bar];
-      note(a,mf(r+(i%2?12:0)),next,sd*.9,"triangle",.32);
-      if(i%2===0||dz>.35)note(a,mf(r+24+Q[bar][(i>>(dz>.35?0:1))%4]),next,sd*.7,"square",.035+dz*.03);
-      if(dz>.6&&i%2)note(a,2400,next,.03,"square",.02);
-      if(dz>.85&&i===0)note(a,mf(r+36),next,sd*3,"sawtooth",.025);
-      next+=sd;step++}},40);
+// A driving minor-key chiptune loop at a steady tempo. Drums join once the lava is back on screen
+// after you've climbed away from it once. Off when sound is off.
+const MUS=(()=>{let on=store.get("we-music")!==false,next=0,step=0,bus=null,nb=null;
+  const mf=m=>440*Math.pow(2,(m-69)/12),BPM=138,SD=60/BPM/4;
+  function note(a,f,t,d,type,v,f2){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.02)}
+  function hit(a,t,d,v,f,hp){if(!nb){nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;fl.type=hp?"highpass":"bandpass";fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(fl);fl.connect(g);g.connect(bus);s.start(t);s.stop(t+d+.02)}
+  // Am Am F G | Am Am Dm E
+  const ROOT=[45,45,41,43,45,45,38,40],MIN=[1,1,0,0,1,1,1,0];
+  const BASS=[0,0,12,0,0,12,0,7,0,0,12,0,10,12,7,12];
+  const LEAD=[12,-1,15,-1,19,-1,15,17,-1,15,12,-1,10,-1,12,-1];
+  function playing(){return G&&G.scene==="inside"&&["intro","answer","reveal","lava"].includes(G.phase)}
+  setInterval(()=>{if(!on||!SFX.on||!playing()){next=0;return}const a=SFX.ctx();if(!a)return;
+    if(!bus){bus=a.createGain();bus.gain.value=.5;bus.connect(SFX.out())}
+    if(next<a.currentTime)next=a.currentTime+.05;const drums=G.lavaGone&&G.lavaVis&&G.phase!=="intro";
+    while(next<a.currentTime+.2){const i=step%16,bar=(step>>4)%8,r=ROOT[bar],third=MIN[bar]?3:4;
+      note(a,mf(r+BASS[i]),next,SD*.8,"sawtooth",.07);
+      if(i%4===0)note(a,mf(r+12),next,SD*1.6,"square",.05);
+      const l=LEAD[i];if(l>=0&&bar%2===1){const iv=l===15||l===16?third+12:l;note(a,mf(r+24+iv),next,SD*1.5,"square",.04)}
+      if(i===0&&bar%4===0)[0,third,7].forEach(iv=>note(a,mf(r+24+iv),next,SD*6,"triangle",.05));
+      if(drums){if(i%8===0)note(a,150,next,.16,"sine",.5,40);if(i%8===4)hit(a,next,.13,.32,1800);hit(a,next,.035,i%2?.06:.1,7000,true);if(i===14&&bar%2)hit(a,next,.1,.25,1500)}
+      next+=SD;step++}},40);
   return{get on(){return on},set(v){on=v;store.set("we-music",v)}}})();
+// accessibility and comfort settings
+function lowpLabel(){$("bLowp").textContent=LOWP?"ON":"OFF";$("bLowp").setAttribute("aria-pressed",LOWP)}
+$("bLowp").onclick=()=>{SFX.click();LOWP=!LOWP;store.set("we-lowp",LOWP);lowpLabel();resize()};lowpLabel();
+function cbLabel(){$("bCb").textContent=CB?"ON":"OFF";$("bCb").setAttribute("aria-pressed",CB)}
+$("bCb").onclick=()=>{SFX.click();setCB(!CB);store.set("we-cb",CB);cbLabel()};setCB(store.get("we-cb"));cbLabel();
+$("bInfo").onclick=()=>{SFX.click();$("menu").hidden=true;$("infoOv").hidden=false;$("infoDone").focus()};
+$("bInfo2").onclick=()=>{SFX.click();$("setOv").hidden=true;$("infoOv").hidden=false;$("infoDone").focus()};
+$("infoDone").onclick=()=>{SFX.click();$("infoOv").hidden=true;$("menu").hidden=false;refreshMenu();$("bInfo").focus()};
 function musLabel(){$("bMus").textContent=MUS.on?"ON":"OFF";$("bMus").setAttribute("aria-pressed",MUS.on)}
 $("bMus").onclick=()=>{MUS.set(!MUS.on);musLabel();SFX.click()};musLabel();
 
@@ -1378,6 +1598,12 @@ const buzz=ms=>{try{if(TOUCH&&SFX.on&&navigator.vibrate)navigator.vibrate(ms)}ca
 const cleanNick=s=>String(s||"").replace(/[^A-Za-z0-9 _.-]/g,"").replace(/\s+/g," ").trim().slice(0,16);
 function setNick(v){const n=cleanNick(v);PROF.nick=n;saveProf();document.querySelectorAll(".nickIn").forEach(i=>{if(i.value!==n)i.value=n});if(DB&&!DBRO)saveScore(null,0);netPush()}
 document.querySelectorAll(".nickIn").forEach(i=>{i.value=PROF.nick||"";i.addEventListener("change",()=>setNick(i.value))});
+
+// ===================== WALL TREASURE =====================
+// Tap a buried chest in the shaft wall to open it. Finding them counts toward a secret unlock.
+$("stage").addEventListener("pointerdown",e=>{if(!G||G.scene!=="inside"||!G.eggs||!G.eggs.length)return;const r=$("cv").getBoundingClientRect(),x=(e.clientX-r.left)/PX,y=(e.clientY-r.top)/PX;
+  const h=G.eggs.find(q=>x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h);if(!h)return;G.found=G.found||new Set();if(G.found.has(h.k))return;G.found.add(h.k);
+  PROF.treasure=(PROF.treasure||0)+1;saveProf();SFX.unlock();buzz(20);say(`<b>Buried treasure!</b> (${PROF.treasure} found)`);});
 
 // ===================== LIVE ROOMS =====================
 // Real players in a named room. Everything travels as presence (each player's own state), so it
@@ -1397,8 +1623,9 @@ const pNick=(p,i)=>cleanNick(p.presence.nick)||(NET.names[p.by]||"")||"Player "+
 NET.names={};
 async function netNames(){try{const ids=people().map(p=>p.by).filter(b=>b&&!(b in NET.names));if(!ids.length||!USR)return;const r=await USR.profiles(ids)||{};ids.forEach(id=>NET.names[id]=cleanNick(r[id]&&r[id].name)||"");lobbyDraw()}catch(e){}}
 
-function openMulti(tab){if(MM.on)mmStop();$("menu").hidden=true;$("mpOv").hidden=false;mpTab(tab||(NET.room?"live":"live"));if(NET.room){NET.st="lobby";netPush();showLobby(true)}}
-function mpTab(t){$("tLive").setAttribute("aria-selected",t==="live");$("tBots").setAttribute("aria-selected",t==="bots");$("pLive").hidden=t!=="live";$("pBots").hidden=t!=="bots";(t==="bots"?$("mpGo"):NET.room?$("lStart"):$("lCreate")).focus()}
+const ONLINE_SOON=true; // live rooms and matchmaking are hidden until there is a real backend
+function openMulti(tab){if(MM.on)mmStop();$("menu").hidden=true;$("mpOv").hidden=false;mpTab(tab||(NET.room?"live":"bots"));if(NET.room){NET.st="lobby";netPush();showLobby(true)}}
+function mpTab(t){$("tLive").setAttribute("aria-selected",t==="live");$("tBots").setAttribute("aria-selected",t==="bots");$("pLive").hidden=t!=="live"||ONLINE_SOON;$("pSoon").hidden=t!=="live"||!ONLINE_SOON;$("pBots").hidden=t!=="bots";(t==="bots"?$("mpGo"):ONLINE_SOON?$("tLive"):NET.room?$("lStart"):$("lCreate")).focus()}
 $("tLive").onclick=()=>{SFX.click();mpTab("live")};$("tBots").onclick=()=>{SFX.click();mpTab("bots")};
 function showLobby(on){$("lJoin").hidden=on;$("lLobby").hidden=!on;$("lCodeT").textContent=NET.code;lobbyDraw()}
 async function netJoin(code,host,mm){
@@ -1437,10 +1664,10 @@ function netPlayers(me){const ps=NET.peers,mine=myPeer();return NET.game.ids.map
   const pr=ps.find(p=>p.peer===id),pp=pr?pr.presence:{},q=mkPlayer(cleanNick(pp.nick)||(pr&&NET.names[pr.by])||"Player "+(i+1),PCOL[i%PCOL.length],null);
   q.remote=id;q.ch=CHARS.some(c=>c.id===pp.ch)?pp.ch:"blobby";q.hat=WEAR.some(w=>w.id===pp.hat)?pp.hat:"";return q})}
 function netRound(){NET.r=G.round;NET.at=G.round;NET.pk=null;G.graceT=0;netPush()}
-function netPick(m){NET.pk={r:G.round,s:String(m.e.show).slice(0,40),l:m.letters.slice(0,40)};netPush()}
+function netPick(m){NET.pk={r:G.round,s:String(m.e.show).slice(0,40),l:m.letters.slice(0,40),t:Math.round(G.time*10)/10};netPush()}
 function netPoll(){if(!G||!G.net||G.phase!=="answer")return;G.players.forEach(p=>{if(!p.remote||!p.alive||p.locked)return;const pr=NET.peers.find(x=>x.peer===p.remote);
   if(!pr){p.locked=true;return}const k=pr.presence&&pr.presence.pk;
-  if(k&&k.r===G.round&&typeof k.l==="string"&&/^[a-z0-9]{1,40}$/.test(k.l)){p.pick={e:{show:cleanNick(String(k.s||k.l).toLowerCase()).slice(0,40)||k.l},letters:k.l};p.locked=true}})}
+  if(k&&k.r===G.round&&typeof k.l==="string"&&/^[a-z0-9]{1,40}$/.test(k.l)){p.pick={e:{show:cleanNick(String(k.s||k.l).toLowerCase()).slice(0,40)||k.l},letters:k.l};p.pickT=+k.t||0;p.locked=true}})}
 function netSettled(){netPoll();if(G.players.every(p=>!p.alive||p.locked))return true;const now=performance.now();if(!G.graceT){G.graceT=now;say("Waiting on the others…")}return now-G.graceT>3500}
 // everyone waits for everyone before a new round, so rounds stay in step
 function netNext(){const g=G,want=G.round+1,t0=performance.now();NET.at=want;netPush();

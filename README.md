@@ -1,20 +1,23 @@
 # Eruptle
 
-**Spell your way out. The lava is coming.**
+**Type your way out. The lava is coming.**
 
-Eruptle is a word game set inside a volcano. Each round gives you a category. Every letter of your answer stacks a block under your character, and the lava rises after every round. Stack enough letters to climb out the top before you get cooked.
+Eruptle is a pixel-art word game set inside a volcano. Each round gives you a category. Every letter of your answer stacks a block under your character, and the lava rises after every round. Stack enough letters to climb out the top before you get cooked.
 
 Play it at **https://eruptle.com**.
 
 ## Modes
 
 - **Daily (Normal and Hard):** 7 prompts, the same for everyone that day. Each day has its own letter target, shown before you play. Reach it to escape early for bonus points.
-- **Endless:** one run. The lava never stops rising and keeps speeding up, and every answer brings a new prompt.
-- **Unlimited:** endless rounds with faster lava each round.
-- **Multiplayer:** practice against bots. When the game runs on Claude, there are also live rooms with join codes and matchmaking with random players (see below).
+- **Endless:** one run. Pick your heat on a slider first, from Chill to Molten. Higher heat starts the lava faster and multiplies your score. The lava never stops rising, and every answer brings a new prompt.
+- **Multiplayer:** play against 1 to 5 bots on Easy, Medium, Hard or All-Star. Online play and ranks are marked "coming soon" until the game has a backend.
 - **Tutorial:** a guided 3-round game that starts on your first play.
 
-There are also 8 characters and 8 outfits to unlock. Each unlock costs about twice as much as the one before it. The game also has achievements, XP tiers from Pebble to Inferno, share cards, chiptune music and sound effects.
+There are 77 categories with about 5,200 accepted answers. Spelling counts: misspelled answers are rejected. If an answer is misspelled, shortened (for example "golden state warriors" counts as "warriors") or breaks the rule in the question, the game says why.
+
+There are 11 characters and 11 outfits to unlock, drawn at double detail. Each unlock costs about twice as much as the one before it, and some of them are secret. The volcano walls hide ores, fossils and a few easter eggs. After each game you see the longest possible answer for every prompt.
+
+Settings include low power mode and colorblind mode. The FAQ and privacy policy are in the game under FAQ. The game also has achievements, XP tiers from Pebble to Inferno, share cards, chiptune music and sound effects.
 
 ## Files
 
@@ -59,7 +62,7 @@ Source: GitHub Docs, ["Managing a custom domain for your GitHub Pages site"](htt
 
 ## What works on eruptle.com today
 
-These work fully on the standalone site: Daily, Endless, Unlimited, VS Bots, the tutorial, characters, achievements, sharing, music and sound. Progress is saved in each player's browser.
+These work fully on the standalone site: Daily, Endless, VS Bots, the tutorial, characters, achievements, sharing, music and sound. Progress is saved in each player's browser.
 
 Some online features currently run on Claude's artifact platform, and a plain GitHub Pages site has no server behind it. On eruptle.com:
 
